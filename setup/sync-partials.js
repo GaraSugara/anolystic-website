@@ -6,9 +6,15 @@
 // {{HOME}}      -> '' di beranda (link "#token"), 'index.html' di halaman lain ("index.html#token")
 // {{HOME_LINK}} -> '#home' di beranda, 'index.html' di halaman lain
 // data-page="x" -> diberi aria-current="page" di halaman x (penanda menu aktif)
+//
+// Skrip ini juga memberi NOMOR VERSI pada css/style.css dan js/site.js di semua halaman
+// (contoh: css/style.css?v=1a2b3c4d). Nomornya berubah otomatis kalau isi file berubah,
+// jadi browser pengunjung pasti mengambil CSS/JS baru (tidak memakai cache lama).
+// WAJIB dijalankan lagi setiap kali css/style.css atau js/site.js berubah.
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
 const PAGES = [
@@ -20,6 +26,9 @@ const PAGES = [
 ];
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const version = (p) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, p))).digest('hex').slice(0, 8);
+const CSS_V = version('css/style.css');
+const JS_V = version('js/site.js');
 const partials = { header: read('setup/partials/header.html'), footer: read('setup/partials/footer.html') };
 const legacy = {
     header: /[ \t]*(?:<!-- Navigation -->\s*)?<nav\b[\s\S]*?<\/nav>/,
@@ -56,9 +65,13 @@ for (const { file, page } of PAGES) {
         html = html.replace(/([ \t]*<!-- PARTIAL:footer\b)/, '    </main>\n\n$1');
     }
     // Skrip bersama (sekali saja)
-    if (!html.includes('js/site.js')) {
+    if (!/<script\b[^>]*\bsrc="js\/site\.js/.test(html)) {
         html = html.replace('</body>', '    <script src="js/site.js" defer></script>\n</body>');
     }
+    // Nomor versi (anti-cache) untuk CSS & JS bersama
+    html = html
+        .replace(/href="css\/style\.css(?:\?v=[0-9a-f]+)?"/g, `href="css/style.css?v=${CSS_V}"`)
+        .replace(/src="js\/site\.js(?:\?v=[0-9a-f]+)?"/g, `src="js/site.js?v=${JS_V}"`);
 
     if (html !== before) {
         fs.writeFileSync(path.join(ROOT, file), html);

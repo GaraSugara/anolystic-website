@@ -117,7 +117,7 @@
         .timeline-dot { width: 18px; height: 18px; border: 3px solid #0a0a0a; outline: 2px solid currentColor; }
     </style>
     <!-- CSS Tailwind yang sudah jadi, dimuat SETELAH <style> agar urutannya sama seperti Tailwind CDN dulu (lihat PANDUAN_WEBSITE.txt) -->
-    <link rel="stylesheet" href="css/style.css?v=d3e1f74c">
+    <link rel="stylesheet" href="css/style.css?v=f865e600">
 </head>
 <body>
     <!-- PARTIAL:header | jangan edit di sini: edit setup/partials/header.html lalu jalankan node setup/sync-partials.js -->
@@ -249,15 +249,22 @@
                 </ul>
             </div>
 
-            <!-- Komposisi poster: kaos menyatu dengan merah -->
-            <div class="lg:col-span-5 relative h-[280px] sm:h-[440px] lg:h-[600px]" aria-hidden="true">
-                <img src="images/woman-satanic.webp" alt="" width="1200" height="1200"
-                     class="tee-ink absolute left-[-6%] bottom-0 w-[66%] -rotate-6 select-none pointer-events-none">
-                <img src="images/manticore.webp" alt="" width="1200" height="1200"
-                     class="tee-ink absolute right-[-8%] top-0 w-[78%] rotate-6 select-none pointer-events-none">
-                <span class="stamp absolute right-2 bottom-8 sm:bottom-14 w-16 h-16 text-3xl lg:w-20 lg:h-20 lg:text-4xl" lang="ja">献</span>
-                <p class="hidden xl:block absolute -right-2 top-1/2 -translate-y-1/2 vertical font-jp font-black text-3xl text-white bg-anol-black px-2 py-4" style="box-shadow: 4px 4px 0 #fff;" lang="ja">異常と神秘</p>
-            </div>
+            <!-- Komposisi poster: singa & naga gaya tato tinta, menyatu dengan merah.
+                 Karya domain publik (bebas dipakai komersial), diolah jadi tinta hitam:
+                 - Singa: Katsushika Hokusai, "Shishi zu" (Library of Congress, LCCN 2008660600)
+                 - Naga: Utagawa Kuniyoshi, "Dragon", ±1831 (Wikimedia Commons) -->
+            <figure class="lg:col-span-5 relative h-[320px] sm:h-[470px] lg:h-[620px] m-0">
+                <img src="images/hero-singa-hokusai.jpg" alt="" width="1100" height="848"
+                     class="tee-ink absolute right-[-12%] top-0 w-[108%] max-w-none select-none pointer-events-none">
+                <div class="absolute left-0 bottom-10 sm:bottom-12 w-[42%] isolate bg-anol-red border-4 border-white -rotate-3" style="box-shadow: 8px 8px 0 #0a0a0a;" aria-hidden="true">
+                    <img src="images/hero-naga-kuniyoshi.jpg" alt="" width="680" height="1004" class="tee-ink block w-full h-auto select-none pointer-events-none">
+                    <span class="stamp absolute -top-5 -right-5 w-14 h-14 text-2xl lg:w-16 lg:h-16 lg:text-3xl" lang="ja">龍</span>
+                </div>
+                <p class="hidden xl:block absolute -right-2 bottom-14 vertical font-jp font-black text-3xl text-white bg-anol-black px-2 py-4" style="box-shadow: 4px 4px 0 #fff;" aria-hidden="true" lang="ja">異常と神秘</p>
+                <figcaption class="absolute right-0 bottom-0 max-w-[55%] text-right text-xs font-semibold text-white leading-snug">
+                    Seni: Katsushika Hokusai &amp; Utagawa Kuniyoshi<span class="hidden sm:inline"> (domain publik)</span>
+                </figcaption>
+            </figure>
         </div>
     </section>
 
@@ -986,6 +993,6 @@
             });
         })();
     </script>
-    <script src="js/site.js?v=6ddbb3fe" defer></script>
+    <script src="js/site.js?v=f450d6a8" defer></script>
 </body>
 </html>

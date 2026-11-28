@@ -52,19 +52,35 @@
         paint();
     }
 
-    /* ── Animasi muncul ── */
-    var reveals = document.querySelectorAll('.reveal');
-    if (reveals.length && !reduceMotion && 'IntersectionObserver' in window) {
+    /* ── Animasi muncul ──
+       Dicek dari posisi elemen setiap kali digulir (bukan IntersectionObserver, yang terbukti
+       kadang tidak melapor). Elemen yang sudah masuk layar ATAU sudah terlewati (misal lompat
+       lewat menu) langsung ditampilkan, jadi tidak mungkin ada bagian yang tetap kosong. */
+    var pending = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (pending.length && !reduceMotion && window.requestAnimationFrame) {
         root.classList.add('reveal-ready');
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-in');
-                    io.unobserve(entry.target);
-                }
+        var queued = false;
+        var check = function () {
+            queued = false;
+            var limit = window.innerHeight * 0.92;
+            var show = [];
+            pending = pending.filter(function (el) {             // baca posisi dulu...
+                if (el.getBoundingClientRect().top < limit) { show.push(el); return false; }
+                return true;
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        reveals.forEach(function (el) { io.observe(el); });
+            show.forEach(function (el) { el.classList.add('is-in'); }); // ...baru ubah class
+            if (!pending.length) {
+                window.removeEventListener('scroll', schedule);
+                window.removeEventListener('resize', schedule);
+            }
+        };
+        var schedule = function () {
+            if (!queued) { queued = true; window.requestAnimationFrame(check); }
+        };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule, { passive: true });
+        window.addEventListener('load', schedule);
+        check();
     }
 
     /* ── Tombol salin ── */

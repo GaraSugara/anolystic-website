@@ -82,953 +82,910 @@
     }
     </script>
 
-    <!-- Google Fonts: Inter (teks) + Dela Gothic One (judul gaya poster) -->
+    <!-- Font: Dela Gothic One (judul poster), Inter (teks), Noto Sans JP (kanji) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Gaya khusus beranda. Komponen bersama (tombol, menu, kartu, warna) ada di css/style.css -->
     <style>
-        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #fafafa; overflow-x: hidden; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #dc2626; }
-
-        /* ── Gaya poster (referensi: poster streetwear Asia merah-hitam) ── */
-        .jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; }
-        .font-display { font-family: 'Dela Gothic One', 'Inter', sans-serif; letter-spacing: 0.01em; }
-
-        /* Latar merah dengan tekstur titik halftone */
-        .poster-red { background-color: #dc2626; position: relative; }
-        .grain::before {
-            content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-            background-image: radial-gradient(rgba(10,10,10,0.22) 1px, transparent 1.3px);
-            background-size: 5px 5px;
-            mix-blend-mode: multiply;
-        }
-        .grain-dark::before {
-            content: ""; position: absolute; inset: 0; pointer-events: none;
-            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.3px);
-            background-size: 6px 6px;
-        }
-
-        /* Bayangan tinta tebal untuk judul */
+        /* Kaos berlatar putih menyatu dengan merah → siluet hitam seperti ilustrasi poster */
+        .tee-ink { mix-blend-mode: multiply; filter: contrast(1.1); }
         .ink-shadow { text-shadow: 4px 4px 0 #0a0a0a; }
         .ink-shadow-red { text-shadow: 4px 4px 0 #dc2626; }
-
-        /* Kaos (latar putih) menyatu dengan merah → siluet hitam seperti ilustrasi poster */
-        .tee-ink { mix-blend-mode: multiply; filter: contrast(1.1); }
-
-        /* Teks kanji vertikal */
         .vertical { writing-mode: vertical-rl; text-orientation: upright; }
+        .kanji-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(239, 68, 68, .45); }
 
-        /* Kanji outline besar di belakang judul */
-        .kanji-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(220,38,38,0.55); }
-
-        /* Stempel hanko */
-        .hanko {
-            display: inline-flex; align-items: center; justify-content: center;
-            background: #dc2626; color: #fff; border: 3px solid #0a0a0a;
-            font-family: 'Noto Sans JP', sans-serif; font-weight: 900; line-height: 1; transform: rotate(-8deg);
-        }
-
-        /* Judul section */
-        .eyebrow { color: #dc2626; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; }
-        .red-bar { width: 72px; height: 6px; background: #dc2626; }
-
-        /* Tombol gaya cetak (bayangan keras) */
-        .btn-ink, .btn-red, .btn-ghost {
-            display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-            font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
-            padding: 1rem 2rem; transition: transform .15s ease, box-shadow .15s ease, background .2s, color .2s;
-        }
-        .btn-ink { background: #0a0a0a; color: #fff; box-shadow: 5px 5px 0 #ffffff; }
-        .btn-ink:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #ffffff; }
-        .btn-red { background: #dc2626; color: #fff; box-shadow: 5px 5px 0 #ffffff; }
-        .btn-red:hover { background: #ef4444; transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #ffffff; }
-        .btn-ghost { border: 3px solid #fff; color: #fff; }
-        .btn-ghost:hover { background: #fff; color: #0a0a0a; }
-
-        /* Kartu gaya zine */
-        .ink-card {
-            background: #141414; border: 2px solid #1f1f1f;
-            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-        }
-        .ink-card:hover { transform: translate(-4px,-4px); box-shadow: 8px 8px 0 #dc2626; border-color: #dc2626; }
-
-        /* Pita berjalan */
+        /* Pita berjalan: berhenti saat disentuh kursor & saat pengguna memilih "kurangi gerak" */
         @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
-
-        /* Animasi muncul */
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
-        .animate-delay-100 { animation-delay: 0.1s; }
-        .animate-delay-200 { animation-delay: 0.2s; }
-        .animate-delay-300 { animation-delay: 0.3s; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .marquee-track { animation: none; }
-            * { scroll-behavior: auto; }
-        }
-
-        /* Tombol Saluran WhatsApp melayang */
-        .wa-float {
-            position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-            width: 60px; height: 60px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: #fff;
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-            box-shadow: 4px 4px 0 #0a0a0a; border: 2px solid #0a0a0a;
-            transition: transform .2s ease;
-        }
-        .wa-float:hover { transform: scale(1.08); }
+        .marquee-track { display: flex; align-items: center; width: max-content; animation: marquee 32s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-dot { width: 10px; height: 10px; background: #dc2626; transform: rotate(45deg); flex-shrink: 0; }
+        @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
         /* FAQ */
         .faq-item summary { list-style: none; }
         .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item .faq-icon { transition: transform .2s ease; }
+        .faq-item .faq-icon { transition: transform 240ms cubic-bezier(.2,.7,.2,1); }
         .faq-item[open] .faq-icon { transform: rotate(45deg); }
-        .faq-item summary:hover { color: #ef4444; }
+        .faq-item[open] { border-color: #dc2626; }
+        .faq-item summary:hover .faq-q { color: #ef4444; }
+
+        /* Garis waktu roadmap */
+        .timeline-dot { width: 18px; height: 18px; border: 3px solid #0a0a0a; outline: 2px solid currentColor; }
     </style>
     <!-- CSS Tailwind yang sudah jadi, dimuat SETELAH <style> agar urutannya sama seperti Tailwind CDN dulu (lihat PANDUAN_WEBSITE.txt) -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 transition-all duration-300 bg-anol-black/90 backdrop-blur border-b-2 border-anol-red" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <a href="#home" class="flex items-center gap-3 flex-shrink-0">
-                    <img src="images/logo-simple.png" alt="Anolystic" class="h-8 md:h-10 w-auto">
-                    <span class="hanko hidden sm:inline-flex w-9 h-9 text-base">異</span>
+    <!-- PARTIAL:header | jangan edit di sini: edit setup/partials/header.html lalu jalankan node setup/sync-partials.js -->
+    <!-- Sprite ikon SVG (gaya Lucide, garis 2px). Pakai: <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> -->
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.53 2.3a.53.53 0 0 1 .94 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+        <symbol id="i-blocks" viewBox="0 0 24 24"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.59 17.41A2 2 0 0 0 2 18.83V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+        <!-- Logo platform (isi penuh) -->
+        <symbol id="b-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+        <symbol id="b-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+        <symbol id="b-ig" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
+        <symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    </svg>
+
+    <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header" id="navbar">
+        <div class="site-header-bar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="#home" class="flex items-center gap-3 flex-shrink-0 min-h-[44px]" aria-label="Anolystic, ke beranda">
+                <img src="images/logo-mark.png" alt="" width="40" height="40" class="h-9 w-9 md:h-10 md:w-10">
+                <span class="stamp hidden sm:inline-flex w-9 h-9 text-base" aria-hidden="true">異</span>
+            </a>
+
+            <nav class="hidden lg:block" aria-label="Menu utama">
+                <ul class="flex items-center xl:gap-2">
+                    <li><a href="#koleksi" class="site-nav-link">Koleksi</a></li>
+                    <li><a href="verifikasi.html" class="site-nav-link" data-page="verifikasi">Cek Keaslian</a></li>
+                    <li><a href="koleksi-nft.html" class="site-nav-link" data-page="koleksi-nft">Galeri NFT</a></li>
+                    <li><a href="#token" class="site-nav-link">Token ALT</a></li>
+                    <li><a href="voting.html" class="site-nav-link" data-page="voting">Voting</a></li>
+                    <li><a href="mystic-streets.html" class="site-nav-link" data-page="mystic-streets">Game</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden lg:inline-flex" style="box-shadow:3px 3px 0 #fff">
+                    Belanja
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    <span class="sr-only">(Tokopedia, tab baru)</span>
                 </a>
+                <button type="button" id="mobile-menu-btn" class="menu-btn lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+                    <svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
+            </div>
+        </div>
 
-                <!-- Desktop Menu -->
-                <div class="hidden lg:flex items-center space-x-4 xl:space-x-7 whitespace-nowrap">
-                    <a href="#drop" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Devotion</a>
-                    <a href="#koleksi" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Koleksi</a>
-                    <a href="koleksi-nft.html" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Galeri</a>
-                    <a href="verifikasi.html" class="text-anol-red hover:text-white transition-colors text-sm font-bold uppercase tracking-wider">Cek Keaslian</a>
-                    <a href="#token" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Token ALT</a>
-                    <a href="voting.html" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Voting</a>
-                    <a href="mystic-streets.html" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Game</a>
-                    <a href="#visi-misi" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Visi</a>
-                    <a href="#kontak" class="text-gray-300 hover:text-anol-red transition-colors text-sm font-bold uppercase tracking-wider">Kontak</a>
-                </div>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-                <!-- CTA Button -->
-                <div class="hidden lg:block">
-                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener"
-                       class="bg-anol-red hover:bg-anol-red-light text-white px-6 py-2 text-sm font-extrabold uppercase tracking-wider transition-all" style="box-shadow:3px 3px 0 #fff">
-                        Shop Now
+        <nav id="mobile-menu" class="site-menu lg:hidden" aria-label="Menu utama (HP)" hidden>
+            <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+                <li><a href="#home" class="site-menu-link" data-page="index" aria-current="page">Beranda</a></li>
+                <li><a href="#koleksi" class="site-menu-link">Koleksi</a></li>
+                <li><a href="verifikasi.html" class="site-menu-link" data-page="verifikasi">Cek Keaslian</a></li>
+                <li><a href="koleksi-nft.html" class="site-menu-link" data-page="koleksi-nft">Galeri NFT &amp; Lore</a></li>
+                <li><a href="#token" class="site-menu-link">Token ALT</a></li>
+                <li><a href="voting.html" class="site-menu-link" data-page="voting">Voting Komunitas</a></li>
+                <li><a href="mystic-streets.html" class="site-menu-link" data-page="mystic-streets">Game Roblox</a></li>
+                <li><a href="#faq" class="site-menu-link">FAQ</a></li>
+                <li class="pt-4 pb-2">
+                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary w-full">
+                        Belanja di Tokopedia
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
                     </a>
-                </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- /PARTIAL:header -->
 
-                <!-- Mobile Menu Button -->
-                <div class="lg:hidden">
-                    <button id="mobile-menu-btn" class="text-white hover:text-anol-red p-2" aria-label="Buka menu">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
+    <main id="main">
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-anol-black border-t border-anol-gray">
-            <div class="px-4 pt-2 pb-6 space-y-1 font-bold uppercase tracking-wider text-sm">
-                <a href="#drop" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Devotion</a>
-                <a href="#koleksi" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Koleksi</a>
-                <a href="koleksi-nft.html" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Galeri</a>
-                <a href="verifikasi.html" class="block px-3 py-3 text-anol-red hover:bg-anol-gray">Cek Keaslian</a>
-                <a href="#token" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Token ALT</a>
-                <a href="voting.html" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Voting Komunitas</a>
-                <a href="mystic-streets.html" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Game Roblox</a>
-                <a href="#visi-misi" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Visi & Misi</a>
-                <a href="#faq" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">FAQ</a>
-                <a href="#kontak" class="block px-3 py-3 text-gray-300 hover:text-white hover:bg-anol-gray">Kontak</a>
-                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="block px-3 py-3 text-anol-red">Shop Now →</a>
-            </div>
-        </div>
-    </nav>
+    <!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+    <section id="home" data-hero class="halftone relative overflow-hidden bg-anol-red pt-20 lg:min-h-svh flex">
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-y-6 gap-x-10 items-center py-12 lg:py-16">
+            <div class="lg:col-span-7 relative z-[2]">
+                <p class="kicker-pill">Streetwear Indonesia<span class="hidden sm:inline"> · Est. 2024</span></p>
 
-    <!-- ═══ HERO: poster merah ═══ -->
-    <section id="home" class="poster-red grain relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <!-- Ilustrasi kaos di kiri & kanan (seperti figur di poster referensi) -->
-        <img src="images/woman-satanic.webp" alt="" aria-hidden="true"
-             class="tee-ink absolute z-0 -left-[18%] sm:-left-[10%] bottom-[-6%] w-[70vw] sm:w-[48vw] lg:w-[38vw] max-w-[640px] -rotate-6 pointer-events-none select-none">
-        <img src="images/manticore.webp" alt="" aria-hidden="true"
-             class="tee-ink absolute z-0 -right-[18%] sm:-right-[10%] top-[8%] w-[70vw] sm:w-[48vw] lg:w-[38vw] max-w-[640px] rotate-6 pointer-events-none select-none">
+                <img src="images/logo-full.webp" alt="Anolystic" width="1200" height="433" fetchpriority="high"
+                     class="block w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[520px] h-auto mt-8" style="filter: drop-shadow(5px 5px 0 #0a0a0a);">
 
-        <!-- Kanji vertikal: Anomaly and Mystic -->
-        <div class="hidden md:block absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-10 jp bg-anol-black text-white text-3xl lg:text-4xl px-2 py-4 vertical select-none" style="box-shadow: 4px 4px 0 #fff;" aria-hidden="true">異常と神秘</div>
-        <div class="hidden md:block absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-10 bg-anol-black text-white font-extrabold tracking-[0.4em] uppercase text-[10px] px-2 py-4" style="writing-mode: vertical-rl;" aria-hidden="true">Anomaly and Mystic · Est. 2024</div>
-
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="animate-fade-in-up">
-                <p class="inline-block bg-anol-black text-white font-extrabold tracking-[0.3em] uppercase text-xs px-4 py-2 mb-6">Streetwear Indonesia</p>
-
-                <div class="my-4 w-full flex justify-center">
-                    <img src="images/logo-full.png" alt="Anolystic"
-                         class="w-full max-w-sm md:max-w-2xl lg:max-w-3xl h-auto object-contain mx-auto"
-                         style="display:block; filter: drop-shadow(5px 5px 0 #0a0a0a);">
-                </div>
-
-                <h1 class="font-display text-white ink-shadow text-4xl sm:text-5xl md:text-7xl leading-tight mt-2">
-                    GAYA GAK<br class="sm:hidden"> BANYAK BICARA.
+                <h1 class="font-display text-white ink-shadow text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-7xl mt-6 [text-wrap:balance]">
+                    GAYA GAK BANYAK BICARA.
                 </h1>
-                <p class="text-white font-semibold text-base md:text-lg max-w-xl mx-auto mt-6 mb-10">
-                    Ilustrasi digambar tangan. Edisi terbatas. Setiap kaos punya sertifikat keaslian di blockchain.
+                <p class="text-white font-semibold text-lg max-w-md mt-6 leading-relaxed">
+                    Ilustrasi digambar tangan. Edisi terbatas. Setiap kaos edisi Limited punya sertifikat keaslian di blockchain.
                 </p>
 
-                <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
-                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn-ink w-full sm:w-auto">
-                        Beli di Tokopedia
+                <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
+                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-dark">
+                        Belanja di Tokopedia
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                        <span class="sr-only">(tab baru)</span>
                     </a>
-                    <a href="#drop" class="btn-ghost w-full sm:w-auto">
-                        Drop Devotion →
+                    <a href="#drop" class="link-arrow text-white self-start sm:self-auto">
+                        Lihat drop Devotion
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                     </a>
                 </div>
+
+                <ul class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 max-w-2xl text-sm font-bold text-white">
+                    <li class="flex items-center gap-3 bg-anol-black px-4 py-3"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#i-pencil"/></svg>Digambar tangan</li>
+                    <li class="flex items-center gap-3 bg-anol-black px-4 py-3"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#i-hash"/></svg>Maks. 200 pcs</li>
+                    <li class="flex items-center gap-3 bg-anol-black px-4 py-3"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#i-shield"/></svg>Sertifikat on-chain</li>
+                </ul>
+            </div>
+
+            <!-- Komposisi poster: kaos menyatu dengan merah -->
+            <div class="lg:col-span-5 relative h-[280px] sm:h-[440px] lg:h-[600px]" aria-hidden="true">
+                <img src="images/woman-satanic.webp" alt="" width="1200" height="1200"
+                     class="tee-ink absolute left-[-6%] bottom-0 w-[66%] -rotate-6 select-none pointer-events-none">
+                <img src="images/manticore.webp" alt="" width="1200" height="1200"
+                     class="tee-ink absolute right-[-8%] top-0 w-[78%] rotate-6 select-none pointer-events-none">
+                <span class="stamp absolute right-2 bottom-8 sm:bottom-14 w-16 h-16 text-3xl lg:w-20 lg:h-20 lg:text-4xl" lang="ja">献</span>
+                <p class="hidden xl:block absolute -right-2 top-1/2 -translate-y-1/2 vertical font-jp font-black text-3xl text-white bg-anol-black px-2 py-4" style="box-shadow: 4px 4px 0 #fff;" lang="ja">異常と神秘</p>
             </div>
         </div>
     </section>
 
-    <!-- Pita berjalan -->
-    <div class="bg-anol-black border-y-2 border-anol-black overflow-hidden py-4" aria-hidden="true">
+    <!-- Pita berjalan (dekorasi) -->
+    <div class="marquee bg-anol-black overflow-hidden py-4 border-b-2 border-anol-gray" aria-hidden="true">
         <div class="marquee-track font-display text-xl md:text-2xl text-white whitespace-nowrap">
-            <span class="px-6">DEVOTION</span><span class="text-anol-red">✦</span>
-            <span class="px-6">LIMITED VOL. 1</span><span class="text-anol-red">✦</span>
-            <span class="px-6">200 PCS</span><span class="text-anol-red">✦</span>
-            <span class="px-6">TIDAK DIPRODUKSI ULANG</span><span class="text-anol-red">✦</span>
-            <span class="px-6">NFT ANOLYSTIC CERTIFIED</span><span class="text-anol-red">✦</span>
-            <span class="px-6 jp">異常と神秘</span><span class="text-anol-red">✦</span>
-            <span class="px-6">DEVOTION</span><span class="text-anol-red">✦</span>
-            <span class="px-6">LIMITED VOL. 1</span><span class="text-anol-red">✦</span>
-            <span class="px-6">200 PCS</span><span class="text-anol-red">✦</span>
-            <span class="px-6">TIDAK DIPRODUKSI ULANG</span><span class="text-anol-red">✦</span>
-            <span class="px-6">NFT ANOLYSTIC CERTIFIED</span><span class="text-anol-red">✦</span>
-            <span class="px-6 jp">異常と神秘</span><span class="text-anol-red">✦</span>
+            <span class="px-6">DEVOTION</span><i class="marquee-dot"></i>
+            <span class="px-6">LIMITED VOL. 1</span><i class="marquee-dot"></i>
+            <span class="px-6">200 PCS</span><i class="marquee-dot"></i>
+            <span class="px-6">TIDAK DIPRODUKSI ULANG</span><i class="marquee-dot"></i>
+            <span class="px-6">NFT ANOLYSTIC CERTIFIED</span><i class="marquee-dot"></i>
+            <span class="px-6 font-jp font-black">異常と神秘</span><i class="marquee-dot"></i>
+            <span class="px-6">DEVOTION</span><i class="marquee-dot"></i>
+            <span class="px-6">LIMITED VOL. 1</span><i class="marquee-dot"></i>
+            <span class="px-6">200 PCS</span><i class="marquee-dot"></i>
+            <span class="px-6">TIDAK DIPRODUKSI ULANG</span><i class="marquee-dot"></i>
+            <span class="px-6">NFT ANOLYSTIC CERTIFIED</span><i class="marquee-dot"></i>
+            <span class="px-6 font-jp font-black">異常と神秘</span><i class="marquee-dot"></i>
         </div>
     </div>
 
-    <!-- ═══ DROP: DEVOTION ═══ -->
-    <section id="drop" class="py-24 bg-anol-black grain-dark relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-                <!-- Gambar -->
-                <div class="relative animate-fade-in-up">
-                    <div class="relative border-4 border-white" style="box-shadow: 14px 14px 0 #dc2626;">
-                        <img src="images/nft-devotion.jpg" alt="Devotion - Anolystic Limited Vol. 1" class="w-full h-auto block">
-                    </div>
-                    <span class="hanko absolute -top-5 -right-3 md:-right-5 w-20 h-20 text-3xl">献</span>
-                    <div class="absolute -bottom-5 left-5 bg-white text-anol-black font-display text-lg px-4 py-2">No. ??? / 200</div>
+    <!-- ═══ BAB 01 · DROP DEVOTION ══════════════════════════════════════ -->
+    <section id="drop" class="halftone-dark relative overflow-hidden bg-anol-black py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+            <div class="reveal relative max-w-xl mx-auto lg:mx-0 w-full">
+                <div class="border-4 border-white" style="box-shadow: 14px 14px 0 #dc2626;">
+                    <img src="images/nft-devotion.jpg" alt="Ilustrasi Devotion: sosok bertanduk dengan mata tertutup di atas api" width="900" height="900" class="w-full h-auto block" loading="lazy">
                 </div>
+                <span class="stamp absolute -top-5 -right-3 md:-right-5 w-20 h-20 text-3xl" aria-hidden="true" lang="ja">献</span>
+                <p class="absolute -bottom-5 left-5 bg-white text-anol-black font-display text-lg px-4 py-2 tabular">No. ??? / 200</p>
+            </div>
 
-                <!-- Cerita -->
-                <div class="relative animate-fade-in-up animate-delay-100">
+            <div class="reveal" style="--i:1">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="chapter-no">01</span>
+                    <span class="kicker">Limited Vol. 1 · Drop Oktober 2026</span>
+                </div>
+                <h2 class="section-title ink-shadow-red">DEVOTION</h2>
+                <div class="rule-red mt-6 mb-8"></div>
+                <p class="text-xl md:text-2xl text-white font-semibold leading-snug">Kebenaran tidak selalu ditemukan di bawah cahaya.</p>
+                <p class="text-anol-muted text-lg leading-relaxed mt-4 measure">
+                    Matanya tertutup, bukan untuk berhenti melihat, tapi untuk mulai melihat ke dalam.
+                    Tanduknya tanda berani menolak aturan yang membatasi. Dan api di bawahnya bukan akhir. Itu awal.
+                </p>
 
-                    <p class="eyebrow mb-3">Limited Vol. 1 · Drop Oktober 2026</p>
-                    <h2 class="font-display text-5xl sm:text-6xl xl:text-7xl ink-shadow-red mb-6">DEVOTION</h2>
-                    <div class="red-bar mb-8"></div>
-                    <p class="text-xl text-white font-semibold mb-4">Kebenaran tidak selalu ditemukan di bawah cahaya.</p>
-                    <p class="text-gray-400 leading-relaxed mb-8">
-                        Matanya tertutup, bukan untuk berhenti melihat, tapi untuk mulai melihat ke dalam.
-                        Tanduknya tanda berani menolak aturan yang membatasi. Dan api di bawahnya bukan akhir. Itu awal.
-                    </p>
-
-                    <div class="grid grid-cols-3 gap-3 mb-10">
-                        <div class="border-2 border-anol-gray p-4 text-center">
-                            <p class="font-display text-3xl text-anol-red">200</p>
-                            <p class="text-xs text-gray-400 uppercase font-bold tracking-wider mt-1">pcs saja</p>
-                        </div>
-                        <div class="border-2 border-anol-gray p-4 text-center">
-                            <p class="font-display text-3xl text-white">0×</p>
-                            <p class="text-xs text-gray-400 uppercase font-bold tracking-wider mt-1">produksi ulang</p>
-                        </div>
-                        <div class="border-2 border-anol-gray p-4 text-center">
-                            <p class="font-display text-3xl text-anol-red">1</p>
-                            <p class="text-xs text-gray-400 uppercase font-bold tracking-wider mt-1">edisi bertanda tangan</p>
-                        </div>
+                <dl class="grid grid-cols-3 gap-3 mt-10">
+                    <div class="border-2 border-anol-gray p-4 flex flex-col-reverse justify-end gap-1">
+                        <dt class="text-xs text-anol-muted uppercase font-bold tracking-wider">Pcs saja</dt>
+                        <dd class="font-display text-3xl md:text-4xl text-anol-red-light tabular">200</dd>
                     </div>
-
-                    <p class="text-gray-400 text-sm mb-8">
-                        Setiap kaos punya nomor edisi sendiri dan sertifikat keaslian <span class="text-white font-bold">NFT Anolystic Certified</span>.
-                        Satu di antaranya ditandatangani langsung. Nomornya? Hanya kami yang tahu.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-5">
-                        <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="btn-red">
-                            Info Pre-Order
-                        </a>
-                        <a href="koleksi-nft.html" class="btn-ghost">
-                            Baca Lore →
-                        </a>
+                    <div class="border-2 border-anol-gray p-4 flex flex-col-reverse justify-end gap-1">
+                        <dt class="text-xs text-anol-muted uppercase font-bold tracking-wider">Produksi ulang</dt>
+                        <dd class="font-display text-3xl md:text-4xl text-white tabular">0×</dd>
                     </div>
+                    <div class="border-2 border-anol-gray p-4 flex flex-col-reverse justify-end gap-1">
+                        <dt class="text-xs text-anol-muted uppercase font-bold tracking-wider">Edisi bertanda tangan</dt>
+                        <dd class="font-display text-3xl md:text-4xl text-anol-red-light tabular">1</dd>
+                    </div>
+                </dl>
+
+                <p class="text-anol-muted mt-8 measure">
+                    Setiap kaos punya nomor edisi sendiri dan sertifikat keaslian <strong class="text-white">NFT Anolystic Certified</strong>.
+                    Satu di antaranya ditandatangani langsung. Nomornya? Hanya kami yang tahu.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
+                    <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="btn btn-primary">
+                        <svg class="icon" aria-hidden="true"><use href="#b-wa"/></svg>
+                        Info Pre-Order
+                        <span class="sr-only">(Saluran WhatsApp, tab baru)</span>
+                    </a>
+                    <a href="koleksi-nft.html" class="link-arrow text-white self-start sm:self-auto">
+                        Baca lore-nya
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ KOLEKSI GENESIS ═══ -->
-    <section id="koleksi" class="py-24 bg-anol-dark relative overflow-hidden">
+    <!-- ═══ BAB 02 · KOLEKSI GENESIS (latar kertas) ════════════════════ -->
+    <section id="koleksi" class="on-paper bg-anol-paper text-anol-black py-20 md:py-28 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 animate-fade-in-up">
-                <div>
-                    <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">新作</span> Desain Genesis</p>
-                    <h2 class="font-display text-4xl md:text-6xl">DROP TERBARU</h2>
-                    <div class="red-bar mt-5"></div>
+            <div class="reveal grid lg:grid-cols-12 gap-6 items-end mb-14">
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="chapter-no">02</span>
+                        <span class="kicker">Desain Genesis · <span class="font-jp font-black tracking-normal" lang="ja">新作</span></span>
+                    </div>
+                    <h2 class="section-title">KOLEKSI GENESIS</h2>
                 </div>
-                <p class="text-gray-400 max-w-sm">Tiga desain pertama Anolystic. Digambar sendiri, dicetak terbatas, tersedia di Tokopedia.</p>
+                <p class="lg:col-span-5 text-anol-stone text-lg leading-relaxed">Tiga desain pertama Anolystic. Digambar sendiri, dicetak terbatas, tersedia di Tokopedia.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Product 1 -->
-                <article class="ink-card group animate-fade-in-up animate-delay-100 flex flex-col">
-                    <div class="aspect-square relative overflow-hidden bg-white">
-                        <img src="images/woman-satanic.webp" alt="Woman Satanic" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                        <span class="absolute top-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2">01</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-display text-2xl mb-3">WOMAN SATANIC</h3>
-                        <p class="text-gray-400 text-sm mb-6 flex-1">Wanita bergaya satanic dengan mata tertutup, melambangkan pencarian kebenaran dari dalam diri. Tanduknya kekuatan dan pemberontakan, rambut yang mengalir kebebasan, dan api di bawahnya transformasi serta kekuatan batin.</p>
-                        <div class="flex justify-between items-center border-t-2 border-anol-gray pt-4">
-                            <span class="font-display text-anol-red text-2xl">150K</span>
-                            <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="bg-white text-anol-black hover:bg-anol-red hover:text-white px-4 py-2 text-sm font-extrabold uppercase transition-colors">
-                                Beli di Tokopedia →
-                            </a>
+            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <li class="reveal" style="--i:0">
+                    <article class="card-paper is-interactive group h-full flex flex-col">
+                        <div class="aspect-square relative overflow-hidden bg-white border-b-2 border-anol-black">
+                            <img src="images/woman-satanic.webp" alt="Kaos hitam Woman Satanic: wanita bertanduk bermata tertutup dengan api merah" width="1200" height="1200" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy">
+                            <span class="absolute top-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2 tabular">01</span>
                         </div>
-                    </div>
-                </article>
-
-                <!-- Product 2 -->
-                <article class="ink-card group animate-fade-in-up animate-delay-200 flex flex-col">
-                    <div class="aspect-square relative overflow-hidden bg-white">
-                        <img src="images/croc-club.webp" alt="Croc Club" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                        <span class="absolute top-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2">02</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-display text-2xl mb-3">CROC CLUB</h3>
-                        <p class="text-gray-400 text-sm mb-6 flex-1">Buaya bergaya kartun dengan ekspresi santai dan ceria. Pose terlentang yang playful, balon kata "Snap!", dan tagline "Snapping Our Way Through Life": menjalani hidup dengan santai, berani, dan penuh gaya.</p>
-                        <div class="flex justify-between items-center border-t-2 border-anol-gray pt-4">
-                            <span class="font-display text-anol-red text-2xl">90K</span>
-                            <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="bg-white text-anol-black hover:bg-anol-red hover:text-white px-4 py-2 text-sm font-extrabold uppercase transition-colors">
-                                Beli di Tokopedia →
-                            </a>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display text-2xl">WOMAN SATANIC</h3>
+                            <p class="text-anol-stone mt-3 flex-1 leading-relaxed">Mata tertutup: mencari kebenaran dari dalam diri. Tanduk untuk kekuatan dan pemberontakan, rambut mengalir untuk kebebasan, api di bawahnya untuk transformasi.</p>
+                            <div class="flex items-center justify-between gap-4 border-t-2 border-anol-black pt-4 mt-6">
+                                <p class="font-display text-2xl text-anol-red-deep tabular"><span class="sr-only">Harga </span>Rp150.000</p>
+                                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                                    Beli <span class="sr-only">Woman Satanic di Tokopedia</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                </article>
-
-                <!-- Product 3 -->
-                <article class="ink-card group animate-fade-in-up animate-delay-300 flex flex-col">
-                    <div class="aspect-square relative overflow-hidden bg-white">
-                        <img src="images/manticore.webp" alt="Manticore" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                        <span class="absolute top-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2">03</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <h3 class="font-display text-2xl mb-3">MANTICORE</h3>
-                        <p class="text-gray-400 text-sm mb-6 flex-1">Makhluk mitologi bersayap bertubuh singa yang mengaum gagah di atas awan. Sayap terbentang dan cakar terulur melambangkan kekuatan dan keberanian, dengan aura perlindungan sekaligus ancaman.</p>
-                        <div class="flex justify-between items-center border-t-2 border-anol-gray pt-4">
-                            <span class="font-display text-anol-red text-2xl">150K</span>
-                            <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="bg-white text-anol-black hover:bg-anol-red hover:text-white px-4 py-2 text-sm font-extrabold uppercase transition-colors">
-                                Beli di Tokopedia →
-                            </a>
+                    </article>
+                </li>
+                <li class="reveal" style="--i:1">
+                    <article class="card-paper is-interactive group h-full flex flex-col">
+                        <div class="aspect-square relative overflow-hidden bg-white border-b-2 border-anol-black">
+                            <img src="images/croc-club.webp" alt="Kaos putih Croc Club: buaya kartun biru dengan balon kata Snap" width="1200" height="1200" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy">
+                            <span class="absolute top-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2 tabular">02</span>
                         </div>
-                    </div>
-                </article>
-            </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display text-2xl">CROC CLUB</h3>
+                            <p class="text-anol-stone mt-3 flex-1 leading-relaxed">Buaya kartun yang santai dan ceria, pose terlentang, balon kata "Snap!", dan tagline "Snapping Our Way Through Life": jalani hidup dengan santai, berani, dan penuh gaya.</p>
+                            <div class="flex items-center justify-between gap-4 border-t-2 border-anol-black pt-4 mt-6">
+                                <p class="font-display text-2xl text-anol-red-deep tabular"><span class="sr-only">Harga </span>Rp90.000</p>
+                                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                                    Beli <span class="sr-only">Croc Club di Tokopedia</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="reveal" style="--i:2">
+                    <article class="card-paper is-interactive group h-full flex flex-col">
+                        <div class="aspect-square relative overflow-hidden bg-white border-b-2 border-anol-black">
+                            <img src="images/manticore.webp" alt="Kaos hitam Manticore: makhluk bersayap bertubuh singa mengaum di atas awan" width="1200" height="1200" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy">
+                            <span class="absolute top-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2 tabular">03</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3 class="font-display text-2xl">MANTICORE</h3>
+                            <p class="text-anol-stone mt-3 flex-1 leading-relaxed">Makhluk mitologi bersayap bertubuh singa yang mengaum di atas awan. Sayap terbentang dan cakar terulur: kekuatan dan keberanian, sekaligus perlindungan dan ancaman.</p>
+                            <div class="flex items-center justify-between gap-4 border-t-2 border-anol-black pt-4 mt-6">
+                                <p class="font-display text-2xl text-anol-red-deep tabular"><span class="sr-only">Harga </span>Rp150.000</p>
+                                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                                    Beli <span class="sr-only">Manticore di Tokopedia</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ul>
 
-            <div class="text-center mt-14 flex flex-col sm:flex-row justify-center gap-5">
-                <a href="koleksi-nft.html" class="btn-ghost">Lihat Galeri Kita →</a>
-                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn-red">Shop Tokopedia →</a>
+            <div class="mt-14 flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
+                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary">
+                    <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+                    Lihat semua di Tokopedia
+                    <span class="sr-only">(tab baru)</span>
+                </a>
+                <a href="koleksi-nft.html" class="link-arrow self-start sm:self-auto">
+                    Cerita tiap desain di Galeri Kita
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ═══ KEASLIAN: banner merah ═══ -->
-    <section id="keaslian" class="poster-red grain relative overflow-hidden py-24">
-        <div class="absolute -right-10 top-1/2 -translate-y-1/2 jp text-[16rem] md:text-[22rem] leading-none text-anol-black opacity-[0.12] select-none pointer-events-none z-0" aria-hidden="true">本物</div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl mb-14 animate-fade-in-up">
-                <p class="inline-block bg-anol-black text-white font-extrabold tracking-[0.3em] uppercase text-xs px-4 py-2 mb-6">NFT Anolystic Certified</p>
-                <h2 class="font-display text-4xl md:text-6xl text-white ink-shadow leading-tight">ASLI ATAU BUKAN?<br>BUKTIKAN SENDIRI.</h2>
-                <p class="text-white font-semibold text-lg mt-6">Setiap kaos Limited punya sertifikat digital di BNB Chain. Siapa pun bisa mengeceknya, kapan saja, tanpa perlu percaya kata kami.</p>
+    <!-- ═══ BAB 03 · KEASLIAN ═══════════════════════════════════════════ -->
+    <section id="keaslian" class="halftone relative overflow-hidden bg-anol-red py-20 md:py-28">
+        <div class="absolute -right-10 top-1/2 -translate-y-1/2 font-jp font-black text-[16rem] md:text-[22rem] leading-none text-anol-black opacity-[0.12] select-none pointer-events-none" aria-hidden="true" lang="ja">本物</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="reveal max-w-3xl mb-14">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="chapter-no !bg-anol-black">03</span>
+                    <span class="kicker-pill">NFT Anolystic Certified</span>
+                </div>
+                <h2 class="section-title text-white ink-shadow">ASLI ATAU BUKAN?<br>BUKTIKAN SENDIRI.</h2>
+                <p class="text-white font-semibold text-lg md:text-xl mt-6 leading-relaxed">Setiap kaos Limited punya sertifikat digital di BNB Chain. Siapa pun bisa mengeceknya, kapan saja, tanpa perlu percaya kata kami.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div class="bg-anol-black p-8 border-2 border-anol-black animate-fade-in-up" style="box-shadow: 6px 6px 0 #fff;">
-                    <p class="font-display text-5xl text-anol-red mb-4">01</p>
-                    <h3 class="font-display text-xl mb-3">SCAN QR DI LABEL</h3>
-                    <p class="text-gray-400 text-sm">Label satin tiap kaos punya QR unik yang mengarah ke halaman cek keaslian di anolystic.site.</p>
-                </div>
-                <div class="bg-anol-black p-8 border-2 border-anol-black animate-fade-in-up animate-delay-100" style="box-shadow: 6px 6px 0 #fff;">
-                    <p class="font-display text-5xl text-anol-red mb-4">02</p>
-                    <h3 class="font-display text-xl mb-3">LIHAT DATA ON-CHAIN</h3>
-                    <p class="text-gray-400 text-sm">Koleksi, nomor edisi, dan pemilik sertifikat dibaca langsung dari blockchain, bukan dari database kami.</p>
-                </div>
-                <div class="bg-anol-black p-8 border-2 border-anol-black animate-fade-in-up animate-delay-200" style="box-shadow: 6px 6px 0 #fff;">
-                    <p class="font-display text-5xl text-anol-red mb-4">03</p>
-                    <h3 class="font-display text-xl mb-3">BELI BEKAS? MINTA BUKTI</h3>
-                    <p class="text-gray-400 text-sm">Penjual bisa membuktikan dia pemilik sertifikatnya dengan tanda tangan wallet. QR bisa difoto, wallet tidak.</p>
-                </div>
-            </div>
+            <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <li class="reveal bg-anol-black p-7 md:p-8" style="--i:0; box-shadow: 6px 6px 0 #fff;">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center justify-center w-12 h-12 bg-anol-red text-white"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-qr"/></svg></span>
+                        <span class="font-display text-4xl text-anol-red-light tabular" aria-hidden="true">01</span>
+                    </div>
+                    <h3 class="font-display text-xl mt-6">SCAN QR DI LABEL</h3>
+                    <p class="text-anol-muted mt-3 leading-relaxed">Label satin tiap kaos punya QR unik yang mengarah ke halaman cek keaslian di anolystic.site.</p>
+                </li>
+                <li class="reveal bg-anol-black p-7 md:p-8" style="--i:1; box-shadow: 6px 6px 0 #fff;">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center justify-center w-12 h-12 bg-anol-red text-white"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-blocks"/></svg></span>
+                        <span class="font-display text-4xl text-anol-red-light tabular" aria-hidden="true">02</span>
+                    </div>
+                    <h3 class="font-display text-xl mt-6">LIHAT DATA ON-CHAIN</h3>
+                    <p class="text-anol-muted mt-3 leading-relaxed">Koleksi, nomor edisi, dan pemilik sertifikat dibaca langsung dari blockchain, bukan dari database kami.</p>
+                </li>
+                <li class="reveal bg-anol-black p-7 md:p-8" style="--i:2; box-shadow: 6px 6px 0 #fff;">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center justify-center w-12 h-12 bg-anol-red text-white"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-key"/></svg></span>
+                        <span class="font-display text-4xl text-anol-red-light tabular" aria-hidden="true">03</span>
+                    </div>
+                    <h3 class="font-display text-xl mt-6">BELI BEKAS? MINTA BUKTI</h3>
+                    <p class="text-anol-muted mt-3 leading-relaxed">Penjual bisa membuktikan dia pemilik sertifikatnya dengan tanda tangan wallet. QR bisa difoto, wallet tidak.</p>
+                </li>
+            </ol>
 
-            <a href="verifikasi.html" class="btn-ink">Cek Keaslian Sekarang →</a>
+            <a href="verifikasi.html" class="btn btn-dark">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                Cek Keaslian Sekarang
+            </a>
         </div>
     </section>
 
-    <!-- ═══ TOKEN ALT ═══ -->
-    <section id="token" class="py-24 bg-anol-dark relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="mb-12 animate-fade-in-up">
-                <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">共同体</span> Token Komunitas</p>
-                <h2 class="font-display text-4xl md:text-6xl">TOKEN ALT</h2>
-                <div class="red-bar mt-5"></div>
-                <p class="text-gray-400 mt-6 max-w-2xl leading-relaxed">
-                    <span class="text-white font-bold">ALT (Anolystic)</span> adalah token komunitas Anolystic di BNB Chain.
-                    ALT dipakai untuk program reward pembeli, akses drop eksklusif, <a href="voting.html" class="text-white underline">voting desain komunitas</a>, dan terhubung dengan
-                    <span class="text-white font-bold">NFT Anolystic Certified</span>, sertifikat keaslian digital untuk tiap produk kami.
+    <!-- ═══ BAB 04 · DI BALIK ANOLYSTIC: founder, visi & misi ═══════════ -->
+    <section id="visi-misi" class="halftone-dark relative overflow-hidden bg-anol-black py-20 md:py-28">
+        <div class="absolute -left-8 top-24 font-jp font-black text-[12rem] md:text-[18rem] leading-none kanji-outline select-none pointer-events-none" aria-hidden="true" lang="ja">道</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div id="founder" class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <div class="reveal md:col-span-5 lg:col-span-4">
+                    <div class="relative max-w-xs mx-auto md:mx-0 border-4 border-white bg-anol-black" style="box-shadow: 12px 12px 0 #dc2626;">
+                        <img src="images/founder.webp" alt="Gara, founder Anolystic, memakai kaos Anolystic" width="720" height="900" class="w-full aspect-[4/5] object-cover object-top block" loading="lazy">
+                        <span class="stamp absolute -top-5 -right-5 w-16 h-16 text-2xl" aria-hidden="true" lang="ja">創</span>
+                        <span class="absolute bottom-0 left-0 bg-anol-red text-white font-display text-sm px-3 py-2">FOUNDER</span>
+                    </div>
+                </div>
+                <div class="reveal md:col-span-7 lg:col-span-8" style="--i:1">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="chapter-no">04</span>
+                        <span class="kicker">Di Balik Anolystic</span>
+                    </div>
+                    <h2 class="section-title">GARA</h2>
+                    <p class="text-anol-red-light font-extrabold uppercase tracking-[0.2em] text-sm mt-3">Founder · Ilustrator &amp; Developer</p>
+                    <p class="text-white text-lg leading-relaxed mt-6 measure">
+                        Semua desain Anolystic berawal dari sketsa tangan. Dari ilustrasi, website, sampai sistem sertifikat keaslian di blockchain,
+                        semuanya dibangun dari nol bersama tim kecil.
+                    </p>
+                    <blockquote class="font-display text-xl md:text-2xl text-white mt-8 leading-snug border-l-8 border-anol-red pl-6 measure">
+                        "Aku ingin setiap kaos punya cerita, dan setiap pemiliknya bisa membuktikan ceritanya asli."
+                    </blockquote>
+                    <img src="images/ttd-putih.png" alt="Tanda tangan Gara" width="2218" height="1156" class="h-14 md:h-16 w-auto mt-6" loading="lazy">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-20 md:mt-24">
+                <div class="reveal halftone bg-anol-red p-8 md:p-12 flex flex-col" style="box-shadow: 10px 10px 0 #fff;">
+                    <p class="kicker-pill">Visi</p>
+                    <p class="text-white text-lg leading-relaxed font-medium mt-6">
+                        Membangun brand streetwear lokal yang karyanya bisa dipercaya: desain orisinal yang digambar tangan, edisi yang benar-benar terbatas, dan keaslian yang bisa dibuktikan siapa saja. Kami ingin menunjukkan bahwa blockchain bisa dipakai di fashion secara jujur dan berguna, bukan sekadar hype.
+                    </p>
+                    <p class="font-display text-white ink-shadow text-2xl md:text-3xl mt-auto pt-10 leading-snug">"Kodekan Kulturanya. Kenakan Masa Depannya."</p>
+                </div>
+
+                <div class="reveal card-ink p-8 md:p-12" style="--i:1">
+                    <p class="kicker">Misi</p>
+                    <ol class="mt-6 space-y-6">
+                        <li class="flex gap-5">
+                            <span class="font-display text-anol-red-light text-xl tabular" aria-hidden="true">01</span>
+                            <p class="text-anol-muted leading-relaxed"><strong class="text-white">Karya orisinal.</strong> Setiap desain digambar tangan dan punya cerita di baliknya, bukan sekadar sablon.</p>
+                        </li>
+                        <li class="flex gap-5">
+                            <span class="font-display text-anol-red-light text-xl tabular" aria-hidden="true">02</span>
+                            <p class="text-anol-muted leading-relaxed"><strong class="text-white">Kelangkaan yang jujur.</strong> Edisi Limited maksimal 200 pcs per desain dan tidak diproduksi ulang. Jumlah sertifikatnya tercatat di blockchain, jadi tidak bisa ditambah diam-diam.</p>
+                        </li>
+                        <li class="flex gap-5">
+                            <span class="font-display text-anol-red-light text-xl tabular" aria-hidden="true">03</span>
+                            <p class="text-anol-muted leading-relaxed"><strong class="text-white">Melindungi pembeli.</strong> Sertifikat NFT membuktikan keaslian kaos, termasuk saat dijual ulang, supaya barang palsu mudah ketahuan.</p>
+                        </li>
+                        <li class="flex gap-5">
+                            <span class="font-display text-anol-red-light text-xl tabular" aria-hidden="true">04</span>
+                            <p class="text-anol-muted leading-relaxed"><strong class="text-white">Ruang untuk kreator.</strong> Membuka kolaborasi dengan ilustrator lokal, dengan nama dan kredit yang jelas di setiap karya.</p>
+                        </li>
+                        <li class="flex gap-5">
+                            <span class="font-display text-anol-red-light text-xl tabular" aria-hidden="true">05</span>
+                            <p class="text-anol-muted leading-relaxed"><strong class="text-white">Transparansi.</strong> Kontrak token ALT dan NFT keaslian terverifikasi publik di BscScan, sehingga siapa pun bisa mengeceknya sendiri.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ BAB 05 · TOKEN ALT ══════════════════════════════════════════ -->
+    <section id="token" class="bg-anol-dark py-20 md:py-28 border-t-2 border-anol-gray">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="chapter-no">05</span>
+                    <span class="kicker">Token Komunitas · <span class="font-jp font-black tracking-normal" lang="ja">共同体</span></span>
+                </div>
+                <h2 class="section-title">TOKEN ALT</h2>
+                <p class="text-anol-muted text-lg mt-6 measure leading-relaxed">
+                    <strong class="text-white">ALT (Anolystic)</strong> adalah token komunitas Anolystic di BNB Chain.
+                    ALT dipakai untuk program reward pembeli, akses drop eksklusif, <a href="voting.html" class="link-inline">voting desain komunitas</a>, dan terhubung dengan
+                    <strong class="text-white">NFT Anolystic Certified</strong>, sertifikat keaslian digital untuk tiap produk kami.
                 </p>
             </div>
 
             <!-- Alamat kontrak -->
-            <div class="bg-anol-black border-2 border-anol-gray border-l-8 border-l-anol-red p-6 md:p-8 mb-8 animate-fade-in-up">
-                <p class="text-xs text-anol-red font-extrabold uppercase tracking-wider mb-3">Alamat Kontrak Resmi (BEP-20)</p>
-                <div class="flex flex-col md:flex-row md:items-center gap-4">
-                    <code id="alt-address" class="flex-1 bg-anol-dark border border-anol-gray px-4 py-3 text-sm md:text-base text-white break-all">0x950Cca77126C29CD8979179Bf2D8E8144478404D</code>
-                    <div class="flex gap-3">
-                        <button onclick="copyAltAddress()" id="alt-copy-btn" class="bg-white text-anol-black hover:bg-anol-red hover:text-white px-5 py-3 text-sm font-extrabold uppercase transition-colors whitespace-nowrap">Copy</button>
-                        <button onclick="addAltToWallet()" class="border-2 border-white hover:bg-white hover:text-anol-black text-white px-5 py-3 text-sm font-extrabold uppercase transition-colors whitespace-nowrap">+ MetaMask</button>
+            <div class="reveal bg-anol-black border-2 border-anol-gray border-l-8 border-l-anol-red p-6 md:p-8 mb-8">
+                <p id="alt-label" class="kicker !text-xs">Alamat kontrak resmi (BEP-20)</p>
+                <div class="flex flex-col md:flex-row md:items-stretch gap-4 mt-4">
+                    <code id="alt-address" aria-labelledby="alt-label" class="flex-1 min-w-0 bg-anol-dark border-2 border-anol-gray px-4 py-3 text-sm md:text-base text-white [overflow-wrap:anywhere] flex items-center">0x950Cca77126C29CD8979179Bf2D8E8144478404D</code>
+                    <div class="grid grid-cols-2 gap-3 md:flex">
+                        <button type="button" class="btn btn-light btn-sm" data-copy="0x950Cca77126C29CD8979179Bf2D8E8144478404D" data-copy-status="alt-status" style="box-shadow:none">
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                            <span data-copy-label>Salin</span>
+                        </button>
+                        <button type="button" id="alt-wallet-btn" class="btn btn-outline btn-sm text-white">
+                            <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+                            <span>Tambah ke wallet</span>
+                        </button>
                     </div>
                 </div>
-                <p class="text-gray-500 text-xs mt-3">Selalu cocokkan alamat ini sebelum membeli. Hati-hati token palsu dengan nama yang sama.</p>
+                <p id="alt-status" class="text-sm text-white mt-3 min-h-[1.25rem]" role="status" aria-live="polite"></p>
+                <p class="text-anol-muted text-sm mt-1 flex items-start gap-2"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-alert"/></svg>Selalu cocokkan alamat ini sebelum membeli. Hati-hati token palsu dengan nama yang sama.</p>
             </div>
 
             <!-- Fakta token -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div class="bg-anol-black border-2 border-anol-gray p-5 text-center">
-                    <p class="text-gray-500 text-xs uppercase font-bold mb-1">Jaringan</p>
-                    <p class="font-display text-lg">BNB Chain</p>
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="reveal bg-anol-black border-2 border-anol-gray p-5" style="--i:0">
+                    <dt class="text-anol-muted text-xs uppercase font-bold tracking-wider">Jaringan</dt>
+                    <dd class="font-display text-lg mt-2">BNB Chain</dd>
                 </div>
-                <div class="bg-anol-black border-2 border-anol-gray p-5 text-center">
-                    <p class="text-gray-500 text-xs uppercase font-bold mb-1">Total Supply</p>
-                    <p class="font-display text-lg">1.000.000.000</p>
+                <div class="reveal bg-anol-black border-2 border-anol-gray p-5" style="--i:1">
+                    <dt class="text-anol-muted text-xs uppercase font-bold tracking-wider">Pajak beli / jual</dt>
+                    <dd class="font-display text-lg mt-2 tabular">0% / 0%</dd>
                 </div>
-                <div class="bg-anol-black border-2 border-anol-gray p-5 text-center">
-                    <p class="text-gray-500 text-xs uppercase font-bold mb-1">Pajak Beli / Jual</p>
-                    <p class="font-display text-lg">0% / 0%</p>
+                <div class="reveal bg-anol-black border-2 border-anol-gray p-5 col-span-2 md:col-span-1" style="--i:2">
+                    <dt class="text-anol-muted text-xs uppercase font-bold tracking-wider">Total supply</dt>
+                    <dd class="font-display text-lg mt-2 tabular">1.000.000.000</dd>
                 </div>
-                <div class="bg-anol-black border-2 border-anol-gray p-5 text-center">
-                    <p class="text-gray-500 text-xs uppercase font-bold mb-1">Likuiditas</p>
-                    <p class="font-display text-lg">Dikunci s/d Sep 2027</p>
+                <div class="reveal bg-anol-black border-2 border-anol-gray p-5 col-span-2 md:col-span-1" style="--i:3">
+                    <dt class="text-anol-muted text-xs uppercase font-bold tracking-wider">Likuiditas</dt>
+                    <dd class="font-display text-lg mt-2">Dikunci s/d Sep 2027</dd>
                 </div>
-            </div>
+            </dl>
 
-            <!-- Tombol link -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-                <a href="https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x950Cca77126C29CD8979179Bf2D8E8144478404D" target="_blank" rel="noopener"
-                   class="bg-anol-red hover:bg-anol-red-light text-white text-center px-4 py-4 font-extrabold uppercase tracking-wider text-sm transition-colors">PancakeSwap</a>
-                <a href="https://dexscreener.com/bsc/0x0bf4aaf7a131250b6940cef4d41df2fdc39866ec" target="_blank" rel="noopener"
-                   class="border-2 border-gray-600 hover:border-white text-white text-center px-4 py-4 font-extrabold uppercase tracking-wider text-sm transition-colors">Chart</a>
-                <a href="https://bscscan.com/token/0x950Cca77126C29CD8979179Bf2D8E8144478404D" target="_blank" rel="noopener"
-                   class="border-2 border-gray-600 hover:border-white text-white text-center px-4 py-4 font-extrabold uppercase tracking-wider text-sm transition-colors">BscScan</a>
-                <a href="https://pinksale.finance/pinklock/bsc/record/2052024" target="_blank" rel="noopener"
-                   class="border-2 border-gray-600 hover:border-white text-white text-center px-4 py-4 font-extrabold uppercase tracking-wider text-sm transition-colors">Bukti Lock LP</a>
-            </div>
+            <!-- Tautan luar: semua setara, tidak ada dorongan membeli -->
+            <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                <li><a href="https://pancakeswap.finance/swap?chain=bsc&amp;outputCurrency=0x950Cca77126C29CD8979179Bf2D8E8144478404D" target="_blank" rel="noopener" class="btn btn-outline btn-sm w-full text-white">PancakeSwap <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+                <li><a href="https://dexscreener.com/bsc/0x0bf4aaf7a131250b6940cef4d41df2fdc39866ec" target="_blank" rel="noopener" class="btn btn-outline btn-sm w-full text-white">Chart <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+                <li><a href="https://bscscan.com/token/0x950Cca77126C29CD8979179Bf2D8E8144478404D" target="_blank" rel="noopener" class="btn btn-outline btn-sm w-full text-white">BscScan <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+                <li><a href="https://pinksale.finance/pinklock/bsc/record/2052024" target="_blank" rel="noopener" class="btn btn-outline btn-sm w-full text-white">Bukti Lock LP <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+            </ul>
 
             <!-- Transparansi & risiko -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-anol-black border-2 border-anol-gray p-6 md:p-8">
-                    <h3 class="font-display text-xl mb-4">TRANSPARANSI</h3>
-                    <ul class="text-gray-400 text-sm space-y-3">
-                        <li>✅ Kontrak terverifikasi publik di <a href="https://bscscan.com/address/0x950Cca77126C29CD8979179Bf2D8E8144478404D#code" target="_blank" rel="noopener" class="text-white underline">BscScan</a>. Siapa pun bisa membaca kodenya.</li>
-                        <li>✅ 100% LP PancakeSwap dikunci di PinkLock sampai 23 September 2027.</li>
-                        <li>ℹ️ Sebagian besar supply saat ini dipegang wallet brand Anolystic untuk reward komunitas dan pengembangan. Rencana alokasi detail akan diumumkan, dan semua pergerakannya bisa dicek di <a href="https://bscscan.com/token/0x950Cca77126C29CD8979179Bf2D8E8144478404D#balances" target="_blank" rel="noopener" class="text-white underline">daftar holder</a>.</li>
-                        <li>✅ <span class="text-white">Ownership telah di-renounce</span> (4 Oktober 2026, <a href="https://bscscan.com/tx/0x58191f2cd62c9a68fc959e2160118aa33e248c3edeeb174a141488fbe791a882" target="_blank" rel="noopener" class="text-white underline">lihat transaksi</a>). Tidak ada lagi admin kontrak: pajak terkunci <span class="text-white">0% / 0%</span> selamanya, tanpa batas anti-whale, tidak bisa mencetak token baru, dan tidak bisa di-pause.</li>
-                        <li>🔗 Kontrak NFT Anolystic Certified: <a href="https://bscscan.com/address/0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8" target="_blank" rel="noopener" class="text-white underline break-all">0xf481...61d8</a></li>
+                <div class="reveal bg-anol-black border-2 border-anol-gray p-6 md:p-8">
+                    <h3 class="font-display text-xl">TRANSPARANSI</h3>
+                    <ul class="text-anol-muted mt-5 space-y-4 leading-relaxed">
+                        <li class="flex gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Kontrak terverifikasi publik di <a href="https://bscscan.com/address/0x950Cca77126C29CD8979179Bf2D8E8144478404D#code" target="_blank" rel="noopener" class="link-inline">BscScan</a>. Siapa pun bisa membaca kodenya.</span></li>
+                        <li class="flex gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-circle-check"/></svg><span>100% LP PancakeSwap dikunci di PinkLock sampai 23 September 2027.</span></li>
+                        <li class="flex gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-circle-check"/></svg><span><strong class="text-white">Ownership telah di-renounce</strong> (4 Oktober 2026, <a href="https://bscscan.com/tx/0x58191f2cd62c9a68fc959e2160118aa33e248c3edeeb174a141488fbe791a882" target="_blank" rel="noopener" class="link-inline">lihat transaksi</a>). Tidak ada lagi admin kontrak: pajak terkunci <strong class="text-white">0% / 0%</strong> selamanya, tanpa batas anti-whale, tidak bisa mencetak token baru, dan tidak bisa di-pause.</span></li>
+                        <li class="flex gap-3"><svg class="icon mt-0.5 text-white" aria-hidden="true"><use href="#i-info"/></svg><span>Sebagian besar supply saat ini dipegang wallet brand Anolystic untuk reward komunitas dan pengembangan. Rencana alokasi detail akan diumumkan, dan semua pergerakannya bisa dicek di <a href="https://bscscan.com/token/0x950Cca77126C29CD8979179Bf2D8E8144478404D#balances" target="_blank" rel="noopener" class="link-inline">daftar holder</a>.</span></li>
+                        <li class="flex gap-3"><svg class="icon mt-0.5 text-white" aria-hidden="true"><use href="#i-link"/></svg><span>Kontrak NFT Anolystic Certified: <a href="https://bscscan.com/address/0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8" target="_blank" rel="noopener" class="link-inline tabular">0xf481...61d8</a></span></li>
                     </ul>
                 </div>
-                <div class="bg-anol-black border-2 border-anol-red p-6 md:p-8">
-                    <h3 class="font-display text-xl mb-4 text-anol-red">PERHATIAN</h3>
-                    <ul class="text-gray-400 text-sm space-y-3">
-                        <li>• ALT adalah <span class="text-white">token komunitas dan utility brand</span>, bukan produk investasi, dan bukan alat pembayaran.</li>
-                        <li>• Token baru dengan likuiditas kecil. Harga bisa naik-turun sangat tajam, dan nilainya bisa turun sampai nol.</li>
-                        <li>• Pembelian produk Anolystic tetap memakai Rupiah (Tokopedia / checkout langsung).</li>
-                        <li>• Lakukan riset sendiri (DYOR). Jangan membeli dengan uang yang kamu butuhkan.</li>
+                <div class="reveal bg-anol-black border-2 border-anol-red p-6 md:p-8" style="--i:1">
+                    <h3 class="font-display text-xl text-anol-red-light flex items-center gap-3"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-alert"/></svg>PERHATIAN</h3>
+                    <ul class="text-anol-muted mt-5 space-y-4 leading-relaxed list-disc pl-5 marker:text-anol-red-light">
+                        <li>ALT adalah <strong class="text-white">token komunitas dan utility brand</strong>, bukan produk investasi, dan bukan alat pembayaran.</li>
+                        <li>Token baru dengan likuiditas kecil. Harga bisa naik-turun sangat tajam, dan nilainya bisa turun sampai nol.</li>
+                        <li>Pembelian produk Anolystic tetap memakai Rupiah (Tokopedia / checkout langsung).</li>
+                        <li>Lakukan riset sendiri (DYOR). Jangan membeli dengan uang yang kamu butuhkan.</li>
                     </ul>
-                    <div class="flex gap-3 mt-6">
-                        <a href="https://x.com/anolystic" target="_blank" rel="noopener" class="text-sm font-bold uppercase text-white hover:text-anol-red">X @anolystic</a>
-                        <span class="text-gray-700">|</span>
-                        <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="text-sm font-bold uppercase text-white hover:text-anol-red">Grup Telegram</a>
+                    <p class="mt-6 text-sm text-anol-muted">Kabar resmi token: <a href="https://x.com/anolystic" target="_blank" rel="noopener" class="link-inline">X @anolystic</a> dan <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="link-inline">grup Telegram</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ BAB 06 · ROADMAP ═════════════════════════════════════════════ -->
+    <section id="roadmap" class="halftone-dark relative bg-anol-black py-20 md:py-28 border-t-2 border-anol-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal grid lg:grid-cols-12 gap-6 items-end mb-14">
+                <div class="lg:col-span-8">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="chapter-no">06</span>
+                        <span class="kicker">Perjalanan · <span class="font-jp font-black tracking-normal" lang="ja">歩み</span></span>
                     </div>
+                    <h2 class="section-title">ROADMAP</h2>
                 </div>
-            </div>
-        </div>
-    </section>
-
-<!-- ═══ VISI, MISI & ROADMAP ═══ -->
-<section id="visi-misi" class="py-24 bg-anol-black grain-dark relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        <div class="mb-14 animate-fade-in-up">
-            <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">道</span> Our Direction</p>
-            <h2 class="font-display text-4xl md:text-6xl">VISI & MISI</h2>
-            <div class="red-bar mt-5"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
-            <!-- VISI -->
-            <div class="poster-red grain p-8 md:p-12 animate-fade-in-up" style="box-shadow: 10px 10px 0 #ffffff;">
-                <div class="relative z-10">
-                    <h3 class="font-display text-4xl text-white ink-shadow mb-6">VISI</h3>
-                    <p class="text-white text-lg leading-relaxed font-medium">
-                        Membangun brand streetwear lokal yang karyanya bisa dipercaya: desain orisinal yang digambar tangan, edisi yang benar-benar terbatas, dan keaslian yang bisa dibuktikan siapa saja. Kami ingin menunjukkan bahwa blockchain bisa dipakai di fashion secara jujur dan berguna, bukan sekadar hype.
-                    </p>
-                    <p class="font-display text-anol-black text-xl mt-6">"Kodekan Kulturanya. Kenakan Masa Depannya."</p>
-                </div>
+                <p class="lg:col-span-4 text-anol-muted text-lg">Langkah demi langkah membangun legacy.</p>
             </div>
 
-            <!-- MISI -->
-            <div class="bg-anol-dark border-2 border-anol-gray p-8 md:p-12 animate-fade-in-up animate-delay-100">
-                <h3 class="font-display text-4xl mb-6">MISI</h3>
-                <ul class="text-gray-300 space-y-5">
-                    <li class="flex items-start gap-4">
-                        <span class="font-display text-anol-red text-xl">01</span>
-                        <span><strong class="text-white">Karya Orisinal</strong> — Setiap desain digambar tangan dan punya cerita di baliknya, bukan sekadar sablon.</span>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <span class="font-display text-anol-red text-xl">02</span>
-                        <span><strong class="text-white">Kelangkaan yang Jujur</strong> — Edisi Limited maksimal 200 pcs per desain dan tidak diproduksi ulang. Jumlah sertifikatnya tercatat di blockchain, jadi tidak bisa ditambah diam-diam.</span>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <span class="font-display text-anol-red text-xl">03</span>
-                        <span><strong class="text-white">Melindungi Pembeli</strong> — Sertifikat NFT membuktikan keaslian kaos, termasuk saat dijual ulang, supaya barang palsu mudah ketahuan.</span>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <span class="font-display text-anol-red text-xl">04</span>
-                        <span><strong class="text-white">Ruang untuk Kreator</strong> — Membuka kolaborasi dengan ilustrator lokal, dengan nama dan kredit yang jelas di setiap karya.</span>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <span class="font-display text-anol-red text-xl">05</span>
-                        <span><strong class="text-white">Transparansi</strong> — Kontrak token ALT dan NFT keaslian terverifikasi publik di BscScan, sehingga siapa pun bisa mengeceknya sendiri.</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- ROADMAP -->
-        <div class="animate-fade-in-up animate-delay-200">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-                <div>
-                    <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">歩み</span> Perjalanan</p>
-                    <h3 class="font-display text-3xl md:text-5xl">ROADMAP</h3>
-                </div>
-                <p class="text-gray-400">Langkah demi langkah membangun legacy.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-anol-red p-6 relative" style="box-shadow: 6px 6px 0 #fff;">
-                    <span class="font-display text-white text-sm">SEP 2026 ✅</span>
-                    <h4 class="font-display text-xl mt-3 text-white">Fondasi Web3</h4>
-                    <p class="text-white/90 text-sm mt-3">Token ALT live di BNB Chain, likuiditas PancakeSwap dikunci 1 tahun, kontrak terverifikasi, ownership di-renounce. Kontrak NFT Anolystic Certified live dengan 4 koleksi siap.</p>
-                </div>
-                <div class="bg-anol-dark border-2 border-white p-6">
-                    <span class="font-display text-anol-red text-sm">OKT 2026 🔄</span>
-                    <h4 class="font-display text-xl mt-3">Drop Pertama: "Devotion"</h4>
-                    <p class="text-gray-400 text-sm mt-3">Limited Vol. 1, maksimal 200 pcs, tidak diproduksi ulang. Tiap kaos dapat NFT keaslian dengan QR code di label, dan satu edisi rahasia bertanda tangan.</p>
-                </div>
-                <div class="bg-anol-dark border-2 border-gray-600 p-6">
-                    <span class="font-display text-gray-400 text-sm">AKHIR 2026 ⏳</span>
-                    <h4 class="font-display text-xl mt-3">Reward Komunitas</h4>
-                    <p class="text-gray-400 text-sm mt-3">Program reward ALT untuk pembeli, pengumuman rencana alokasi supply, logo ALT di Trust Wallet, dan listing CoinGecko (sedang direview).</p>
-                </div>
-                <div class="bg-anol-dark border-2 border-dashed border-gray-700 p-6">
-                    <span class="font-display text-gray-500 text-sm">2027 🚀</span>
-                    <h4 class="font-display text-xl mt-3 text-gray-300">Drop Berikutnya</h4>
-                    <p class="text-gray-500 text-sm mt-3">Limited Vol. 2 "Eastern Dragon" dan Vol. 3 "Rose Blood", desain koleksi Basic, dan menumbuhkan komunitas holder.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- ═══ DI BALIK ANOLYSTIC (founder) ═══ -->
-    <section id="founder" class="poster-red grain py-24 relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
-                <div class="md:col-span-2 animate-fade-in-up">
-                    <div class="relative max-w-xs mx-auto md:mx-0 border-4 border-anol-black bg-anol-black" style="box-shadow: 12px 12px 0 #ffffff;">
-                        <img src="images/founder.webp" alt="Gara, Founder Anolystic, memakai kaos Anolystic" class="w-full aspect-[4/5] object-cover object-top block" loading="lazy">
-                        <span class="hanko absolute -top-5 -right-5 w-16 h-16 text-2xl">創</span>
-                        <span class="absolute bottom-0 left-0 bg-anol-black text-white font-display text-sm px-3 py-2">FOUNDER</span>
+            <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:border-t-2 lg:border-anol-gray">
+                <li class="reveal relative lg:pt-10 lg:pr-6" style="--i:0">
+                    <span class="hidden lg:block timeline-dot absolute -top-[10px] left-0 bg-anol-red text-anol-red" aria-hidden="true"></span>
+                    <div class="h-full bg-anol-red p-6" style="box-shadow: 6px 6px 0 #fff;">
+                        <p class="flex items-center gap-2 text-white text-xs font-extrabold uppercase tracking-[0.18em]"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Selesai · Sep 2026</p>
+                        <h3 class="font-display text-xl mt-4 text-white">Fondasi Web3</h3>
+                        <p class="text-white mt-3 leading-relaxed">Token ALT live di BNB Chain, likuiditas PancakeSwap dikunci 1 tahun, kontrak terverifikasi, ownership di-renounce. Kontrak NFT Anolystic Certified live dengan 4 koleksi siap.</p>
                     </div>
-                </div>
-                <div class="md:col-span-3 animate-fade-in-up animate-delay-100">
-                    <p class="inline-block bg-anol-black text-white font-extrabold tracking-[0.3em] uppercase text-xs px-4 py-2 mb-6">Di Balik Anolystic</p>
-                    <h2 class="font-display text-4xl md:text-6xl text-white ink-shadow leading-tight">GARA</h2>
-                    <p class="text-anol-black font-extrabold uppercase tracking-[0.2em] text-sm mt-2">Founder · Ilustrator & Developer</p>
-                    <p class="text-white font-semibold text-lg leading-relaxed mt-6">
-                        Semua desain Anolystic berawal dari sketsa tangan. Dari ilustrasi, website, sampai sistem sertifikat keaslian di blockchain,
-                        semuanya dibangun dari nol bersama tim kecil.
-                    </p>
-                    <blockquote class="font-display text-xl md:text-2xl text-anol-black mt-6 leading-snug">
-                        "Aku ingin setiap kaos punya cerita, dan setiap pemiliknya bisa membuktikan ceritanya asli."
-                    </blockquote>
-                    <img src="images/ttd-putih.png" alt="Tanda tangan Gara" class="h-14 md:h-16 w-auto mt-6" style="filter: drop-shadow(2px 2px 0 #0a0a0a);" loading="lazy">
-                </div>
-            </div>
+                </li>
+                <li class="reveal relative lg:pt-10 lg:pr-6" style="--i:1">
+                    <span class="hidden lg:block timeline-dot absolute -top-[10px] left-0 bg-white text-white" aria-hidden="true"></span>
+                    <div class="h-full bg-anol-dark border-2 border-white p-6">
+                        <p class="flex items-center gap-2 text-white text-xs font-extrabold uppercase tracking-[0.18em]"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#i-refresh"/></svg>Berjalan · Okt 2026</p>
+                        <h3 class="font-display text-xl mt-4">Drop Pertama: "Devotion"</h3>
+                        <p class="text-anol-muted mt-3 leading-relaxed">Limited Vol. 1, maksimal 200 pcs, tidak diproduksi ulang. Tiap kaos dapat NFT keaslian dengan QR code di label, dan satu edisi rahasia bertanda tangan.</p>
+                    </div>
+                </li>
+                <li class="reveal relative lg:pt-10 lg:pr-6" style="--i:2">
+                    <span class="hidden lg:block timeline-dot absolute -top-[10px] left-0 bg-anol-black text-anol-muted" aria-hidden="true"></span>
+                    <div class="h-full bg-anol-dark border-2 border-anol-muted/50 p-6">
+                        <p class="flex items-center gap-2 text-anol-muted text-xs font-extrabold uppercase tracking-[0.18em]"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Berikutnya · Akhir 2026</p>
+                        <h3 class="font-display text-xl mt-4">Reward Komunitas</h3>
+                        <p class="text-anol-muted mt-3 leading-relaxed">Program reward ALT untuk pembeli, pengumuman rencana alokasi supply, logo ALT di Trust Wallet, dan listing CoinGecko (sedang direview).</p>
+                    </div>
+                </li>
+                <li class="reveal relative lg:pt-10" style="--i:3">
+                    <span class="hidden lg:block timeline-dot absolute -top-[10px] left-0 bg-anol-black text-anol-line" aria-hidden="true"></span>
+                    <div class="h-full bg-anol-dark border-2 border-dashed border-anol-muted/40 p-6">
+                        <p class="flex items-center gap-2 text-anol-muted text-xs font-extrabold uppercase tracking-[0.18em]"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Rencana · 2027</p>
+                        <h3 class="font-display text-xl mt-4">Drop Berikutnya</h3>
+                        <p class="text-anol-muted mt-3 leading-relaxed">Limited Vol. 2 "Eastern Dragon" dan Vol. 3 "Rose Blood", desain koleksi Basic, dan menumbuhkan komunitas holder.</p>
+                    </div>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <!-- ═══ KOMUNITAS (gabungan Follow Us + Join the Movement) ═══ -->
-    <section id="join-movement" class="py-24 bg-anol-dark relative overflow-hidden border-t-2 border-anol-gray">
-        <div class="absolute -left-8 top-1/2 -translate-y-1/2 jp text-[14rem] md:text-[20rem] leading-none kanji-outline select-none pointer-events-none" aria-hidden="true">仲間</div>
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div class="mb-12 animate-fade-in-up">
-                <p class="eyebrow mb-3">Exclusive Access</p>
-                <h2 class="font-display text-4xl md:text-6xl">JOIN THE MOVEMENT</h2>
-                <div class="red-bar mt-5 mx-auto"></div>
-                <p class="text-gray-400 mt-6 max-w-2xl mx-auto">Koleksi terbatas, nggak diproduksi ulang. Ikuti saluran kami biar jadi yang pertama tahu info pre-order "Devotion", behind the scenes, dan program reward Token ALT.</p>
+    <!-- ═══ FAQ ══════════════════════════════════════════════════════════ -->
+    <section id="faq" class="bg-anol-dark py-20 md:py-28 border-t-2 border-anol-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+            <div class="reveal lg:col-span-4">
+                <div class="lg:sticky lg:top-32">
+                    <p class="kicker">Yang Sering Ditanya · <span class="font-jp font-black tracking-normal" lang="ja">質問</span></p>
+                    <h2 class="section-title mt-5">FAQ</h2>
+                    <div class="rule-red mt-6"></div>
+                    <p class="text-anol-muted mt-6 leading-relaxed">Pertanyaanmu tidak ada di sini? Tanya langsung di <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="link-inline">grup Telegram</a> atau <a href="https://ig.me/m/anolystic" target="_blank" rel="noopener" class="link-inline">DM Instagram</a>.</p>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-left">
-                <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener"
-                   class="block bg-green-600 hover:bg-green-500 text-white p-7 transition-transform hover:-translate-y-1 border-2 border-anol-black" style="box-shadow: 6px 6px 0 #0a0a0a;">
-                    <p class="font-display text-2xl">SALURAN WHATSAPP</p>
-                    <p class="text-green-100 text-sm mt-2">Info drop, pre-order & pengumuman resmi</p>
-                </a>
-                <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener"
-                   class="block bg-blue-500 hover:bg-blue-600 text-white p-7 transition-transform hover:-translate-y-1 border-2 border-anol-black" style="box-shadow: 6px 6px 0 #0a0a0a;">
-                    <p class="font-display text-2xl">GRUP TELEGRAM</p>
-                    <p class="text-blue-100 text-sm mt-2">Ngobrol & tanya-tanya bareng komunitas</p>
-                </a>
-            </div>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="https://instagram.com/Anolystic" target="_blank" rel="noopener"
-                   class="bg-gradient-to-br from-purple-600 to-pink-500 hover:opacity-90 text-white px-8 py-4 font-extrabold uppercase tracking-wider transition-opacity">Instagram @anolystic</a>
-                <a href="https://x.com/anolystic" target="_blank" rel="noopener"
-                   class="btn-ghost">X / Twitter</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ FAQ ═══ -->
-    <section id="faq" class="py-24 bg-anol-black grain-dark relative overflow-hidden border-t-2 border-anol-gray">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="mb-12 animate-fade-in-up">
-                <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">質問</span> Yang Sering Ditanya</p>
-                <h2 class="font-display text-4xl md:text-6xl">FAQ</h2>
-                <div class="red-bar mt-5"></div>
-            </div>
-
-            <div class="space-y-4">
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Gimana cara order?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+            <div class="lg:col-span-8 space-y-4">
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Gimana cara order?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
-                        Order lewat <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="text-white underline">Tokopedia Anolystic</a>, bayar pakai Rupiah seperti belanja biasa. Pengiriman ke seluruh Indonesia. Untuk drop Limited seperti Devotion, info pre-order diumumkan pertama kali di <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="text-white underline">Saluran WhatsApp</a>.
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
+                        Order lewat <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="link-inline">Tokopedia Anolystic</a>, bayar pakai Rupiah seperti belanja biasa. Pengiriman ke seluruh Indonesia. Untuk drop Limited seperti Devotion, info pre-order diumumkan pertama kali di <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="link-inline">Saluran WhatsApp</a>.
                     </div>
                 </details>
 
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Ukurannya apa saja?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Ukurannya apa saja?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
-                        Kaos Anolystic berpotongan oversize. Pilihan ukuran dan tabel ukuran lengkap (lebar dada &amp; panjang badan) ada di halaman produk Tokopedia. Masih ragu? Tanya dulu di <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="text-white underline">grup Telegram</a>.
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
+                        Kaos Anolystic berpotongan oversize. Pilihan ukuran dan tabel ukuran lengkap (lebar dada &amp; panjang badan) ada di halaman produk Tokopedia. Masih ragu? Tanya dulu di <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="link-inline">grup Telegram</a>.
                     </div>
                 </details>
 
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Apa itu NFT Anolystic Certified?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Apa itu NFT Anolystic Certified?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
                         Sertifikat keaslian digital untuk tiap kaos edisi Limited, tercatat di BNB Chain. Isinya koleksi dan nomor edisi kaos kamu. Fungsinya sebagai bukti bahwa kaosnya asli, bukan sebagai investasi. Kaos desain Genesis (Woman Satanic, Croc Club, Manticore) tidak memiliki NFT.
                     </div>
                 </details>
 
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Belum punya wallet crypto, gimana?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Belum punya wallet crypto, gimana?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
                         Tidak masalah. Kamu tetap bisa beli kaos Limited seperti biasa. Sertifikatmu kami simpan dulu, dan bisa kami kirim ke wallet kamu kapan pun kamu siap. Biaya gas ditanggung Anolystic. Keaslian kaos tetap bisa dicek siapa saja lewat QR di label.
                     </div>
                 </details>
 
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Gimana cara cek kaos ini asli?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Gimana cara cek kaos ini asli?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
-                        Scan QR di label kaos, atau buka halaman <a href="verifikasi.html" class="text-white underline">Cek Keaslian</a> dan masukkan nomor sertifikatnya. Kalau beli kaos bekas, minta penjual membuktikan dia pemilik sertifikatnya lewat fitur "Buktikan Pemiliknya" di halaman yang sama.
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
+                        Scan QR di label kaos, atau buka halaman <a href="verifikasi.html" class="link-inline">Cek Keaslian</a> dan masukkan nomor sertifikatnya. Kalau beli kaos bekas, minta penjual membuktikan dia pemilik sertifikatnya lewat fitur "Buktikan Pemiliknya" di halaman yang sama.
                     </div>
                 </details>
 
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Apa itu edisi bertanda tangan?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Apa itu edisi bertanda tangan?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
                         Di setiap koleksi Limited ada satu nomor edisi rahasia yang sertifikatnya memakai desain bertanda tangan langsung. Nomornya tidak diumumkan. Pembeli yang beruntung akan melihat label "Signed Edition" di sertifikatnya.
                     </div>
                 </details>
 
-                <details class="faq-item group bg-anol-dark border-2 border-anol-gray open:border-anol-red">
-                    <summary class="flex justify-between items-center gap-4 cursor-pointer p-5 md:p-6 font-display text-lg md:text-xl">
-                        Apakah Token ALT itu investasi?
-                        <span class="faq-icon text-anol-red text-2xl leading-none">+</span>
+                <details class="faq-item reveal bg-anol-black border-2 border-anol-gray">
+                    <summary class="flex justify-between items-center gap-4 p-5 md:p-6 min-h-[64px]">
+                        <span class="faq-q font-display text-lg md:text-xl transition-colors">Apakah Token ALT itu investasi?</span>
+                        <svg class="icon faq-icon w-6 h-6 text-anol-red-light" aria-hidden="true"><use href="#i-plus"/></svg>
                     </summary>
-                    <div class="px-5 md:px-6 pb-6 text-gray-400 leading-relaxed">
-                        Bukan. ALT adalah token komunitas untuk program reward dan akses drop, bukan produk investasi dan bukan alat pembayaran. Kamu tidak perlu ALT untuk membeli kaos. Kalau mau tahu lebih lanjut, baca bagian <a href="#token" class="text-white underline">Token ALT</a> beserta risikonya.
+                    <div class="px-5 md:px-6 pb-6 text-anol-muted leading-relaxed measure">
+                        Bukan. ALT adalah token komunitas untuk program reward dan akses drop, bukan produk investasi dan bukan alat pembayaran. Kamu tidak perlu ALT untuk membeli kaos. Kalau mau tahu lebih lanjut, baca bagian <a href="#token" class="link-inline">Token ALT</a> beserta risikonya.
                     </div>
                 </details>
             </div>
         </div>
     </section>
 
-    <!-- ═══ GABUNG BERSAMA KAMI: rekrut tim inti & kemitraan ═══ -->
-    <section id="gabung" class="py-24 bg-anol-black border-t-2 border-anol-gray relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="mb-12 animate-fade-in-up">
-                <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">参加</span> Bangun Bareng Dari Nol</p>
-                <h2 class="font-display text-4xl md:text-6xl">GABUNG BERSAMA KAMI</h2>
-                <div class="red-bar mt-5"></div>
-                <p class="text-gray-400 mt-6 max-w-2xl leading-relaxed">
+    <!-- ═══ GABUNG BERSAMA KAMI: tim inti & kemitraan ════════════════════ -->
+    <section id="gabung" class="bg-anol-black py-20 md:py-28 border-t-2 border-anol-gray">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <p class="kicker">Bangun Bareng Dari Nol · <span class="font-jp font-black tracking-normal" lang="ja">参加</span></p>
+                <h2 class="section-title mt-5">GABUNG BERSAMA KAMI</h2>
+                <p class="text-anol-muted text-lg mt-6 measure leading-relaxed">
                     Anolystic masih brand kecil yang dibangun dari bawah. Kami cari orang-orang yang percaya sama visinya
                     dan mau berjuang bareng membesarkan brand streetwear lokal plus ekosistem Web3-nya.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Kami cari tim inti -->
-                <div class="bg-anol-dark border-2 border-anol-gray border-t-8 border-t-anol-red p-8 animate-fade-in-up">
-                    <h3 class="font-display text-2xl mb-2">KAMI CARI TIM INTI</h3>
-                    <p class="text-gray-400 text-sm mb-6">Tim kecil, kerja remote, ritme fleksibel.</p>
-                    <ul class="space-y-4 text-sm mb-6">
-                        <li class="flex items-start gap-3"><span class="font-display text-anol-red">01</span><span><strong class="text-white">Desainer / Ilustrator</strong><br><span class="text-gray-400">Desain kaos & aset koleksi berikutnya</span></span></li>
-                        <li class="flex items-start gap-3"><span class="font-display text-anol-red">02</span><span><strong class="text-white">Content Creator / Admin Sosmed</strong><br><span class="text-gray-400">Instagram, TikTok, X, dan Saluran WA</span></span></li>
-                        <li class="flex items-start gap-3"><span class="font-display text-anol-red">03</span><span><strong class="text-white">Developer Web / Web3</strong><br><span class="text-gray-400">Website, sistem NFT keaslian, otomasi</span></span></li>
-                        <li class="flex items-start gap-3"><span class="font-display text-anol-red">04</span><span><strong class="text-white">Marketing & Komunitas</strong><br><span class="text-gray-400">Kolaborasi, event, dan grup komunitas</span></span></li>
+                <div class="reveal card-ink border-t-8 !border-t-anol-red p-7 md:p-8 flex flex-col">
+                    <h3 class="font-display text-2xl flex items-center gap-3"><svg class="icon w-7 h-7 text-anol-red-light" aria-hidden="true"><use href="#i-users"/></svg>KAMI CARI TIM INTI</h3>
+                    <p class="text-anol-muted mt-2">Tim kecil, kerja remote, ritme fleksibel.</p>
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-start gap-4"><span class="font-display text-anol-red-light tabular" aria-hidden="true">01</span><span><strong class="text-white">Desainer / Ilustrator</strong><br><span class="text-anol-muted">Desain kaos &amp; aset koleksi berikutnya</span></span></li>
+                        <li class="flex items-start gap-4"><span class="font-display text-anol-red-light tabular" aria-hidden="true">02</span><span><strong class="text-white">Content Creator / Admin Sosmed</strong><br><span class="text-anol-muted">Instagram, TikTok, X, dan Saluran WA</span></span></li>
+                        <li class="flex items-start gap-4"><span class="font-display text-anol-red-light tabular" aria-hidden="true">03</span><span><strong class="text-white">Developer Web / Web3</strong><br><span class="text-anol-muted">Website, sistem NFT keaslian, otomasi</span></span></li>
+                        <li class="flex items-start gap-4"><span class="font-display text-anol-red-light tabular" aria-hidden="true">04</span><span><strong class="text-white">Marketing &amp; Komunitas</strong><br><span class="text-anol-muted">Kolaborasi, event, dan grup komunitas</span></span></li>
                     </ul>
-                    <div class="bg-anol-black border-2 border-anol-gray p-4 mb-6 text-sm">
-                        <p class="text-white font-bold mb-1">Jujur di awal:</p>
-                        <p class="text-gray-400">Saat ini <strong class="text-white">belum ada gaji</strong>. Ini untuk kamu yang mau berjuang bareng dari nol.
+                    <div class="bg-anol-black border-2 border-anol-gray p-5 mt-6">
+                        <p class="text-white font-bold">Jujur di awal:</p>
+                        <p class="text-anol-muted mt-1 leading-relaxed">Saat ini <strong class="text-white">belum ada gaji</strong>. Ini untuk kamu yang mau berjuang bareng dari nol.
                         Yang kamu dapat: pengalaman nyata membangun brand dan Web3 dari awal, portofolio, nama kamu di halaman tim, dan peran inti seiring brand ini tumbuh.</p>
                     </div>
-                    <a href="https://ig.me/m/anolystic" target="_blank" rel="noopener" class="btn-red w-full">Daftar via DM Instagram</a>
-                    <p class="text-gray-500 text-xs text-center mt-4">
-                        atau email ke <a href="mailto:anolystic@gmail.com?subject=Daftar%20Tim%20Inti%20Anolystic" class="text-white underline">anolystic@gmail.com</a><br>
-                        Kirim: nama, peran yang diminati, dan contoh karya / portofolio.
-                    </p>
+                    <div class="mt-auto pt-8">
+                        <a href="https://ig.me/m/anolystic" target="_blank" rel="noopener" class="btn btn-primary w-full">
+                            <svg class="icon" aria-hidden="true"><use href="#b-ig"/></svg>
+                            Daftar via DM Instagram
+                        </a>
+                        <p class="text-anol-muted text-sm text-center mt-4">
+                            atau email ke <a href="mailto:anolystic@gmail.com?subject=Daftar%20Tim%20Inti%20Anolystic" class="link-inline">anolystic@gmail.com</a>.
+                            Kirim nama, peran yang diminati, dan contoh karya / portofolio.
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Kemitraan & kolaborasi -->
-                <div class="bg-anol-dark border-2 border-anol-gray border-t-8 border-t-white p-8 animate-fade-in-up animate-delay-100">
-                    <h3 class="font-display text-2xl mb-2">KEMITRAAN & KOLABORASI</h3>
-                    <p class="text-gray-400 text-sm mb-6">Terbuka untuk kerja sama yang saling menguntungkan.</p>
-                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
-                        <li>• <strong class="text-white">Kolaborasi brand</strong>: capsule collection, desain bareng</li>
-                        <li>• <strong class="text-white">Reseller & toko</strong>: jual produk Anolystic di kotamu</li>
-                        <li>• <strong class="text-white">Partner produksi</strong>: konveksi, sablon, label & QR</li>
-                        <li>• <strong class="text-white">Mendukung pengembangan bisnis</strong>: diskusi kemitraan secara langsung</li>
+                <div class="reveal card-ink border-t-8 !border-t-white p-7 md:p-8 flex flex-col" style="--i:1">
+                    <h3 class="font-display text-2xl flex items-center gap-3"><svg class="icon w-7 h-7 text-white" aria-hidden="true"><use href="#i-handshake"/></svg>KEMITRAAN &amp; KOLABORASI</h3>
+                    <p class="text-anol-muted mt-2">Terbuka untuk kerja sama yang saling menguntungkan.</p>
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-start gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="text-white">Kolaborasi brand</strong><br><span class="text-anol-muted">Capsule collection, desain bareng</span></span></li>
+                        <li class="flex items-start gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="text-white">Reseller &amp; toko</strong><br><span class="text-anol-muted">Jual produk Anolystic di kotamu</span></span></li>
+                        <li class="flex items-start gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="text-white">Partner produksi</strong><br><span class="text-anol-muted">Konveksi, sablon, label &amp; QR</span></span></li>
+                        <li class="flex items-start gap-3"><svg class="icon mt-0.5 text-anol-red-light" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="text-white">Mendukung pengembangan bisnis</strong><br><span class="text-anol-muted">Diskusi kemitraan secara langsung</span></span></li>
                     </ul>
-                    <p class="text-gray-500 text-xs mb-6">
+                    <p class="text-anol-muted text-sm mt-6 leading-relaxed">
                         Diskusi kemitraan dilakukan secara pribadi dan dituangkan dalam perjanjian tertulis.
                         Halaman ini bukan penawaran investasi, dan token ALT bukan produk investasi.
                     </p>
-                    <a href="https://ig.me/m/anolystic" target="_blank" rel="noopener" class="btn-ghost w-full">Hubungi via DM Instagram</a>
-                    <p class="text-gray-500 text-xs text-center mt-4">
-                        atau email ke <a href="mailto:anolystic@gmail.com?subject=Kemitraan%20Anolystic" class="text-white underline">anolystic@gmail.com</a>
-                    </p>
+                    <div class="mt-auto pt-8">
+                        <a href="https://ig.me/m/anolystic" target="_blank" rel="noopener" class="btn btn-outline w-full text-white">
+                            <svg class="icon" aria-hidden="true"><use href="#b-ig"/></svg>
+                            Hubungi via DM Instagram
+                        </a>
+                        <p class="text-anol-muted text-sm text-center mt-4">
+                            atau email ke <a href="mailto:anolystic@gmail.com?subject=Kemitraan%20Anolystic" class="link-inline">anolystic@gmail.com</a>
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ KONTAK ═══ -->
-    <section id="kontak" class="poster-red grain py-24 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <h2 class="font-display text-4xl md:text-6xl text-white ink-shadow mb-4">HUBUNGI KAMI</h2>
-            <p class="text-white font-semibold mb-12">Pertanyaan? Kerjasama? Atau sekadar say hi?</p>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
-                <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener"
-                   class="bg-anol-black p-6 md:p-8 group transition-transform hover:-translate-y-1" style="box-shadow: 6px 6px 0 #fff;">
-                    <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    </div>
-                    <h3 class="font-display mb-1">WhatsApp</h3>
-                    <p class="text-sm text-gray-400">Saluran Resmi</p>
-                </a>
-
-                <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener"
-                   class="bg-anol-black p-6 md:p-8 group transition-transform hover:-translate-y-1" style="box-shadow: 6px 6px 0 #fff;">
-                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                    </div>
-                    <h3 class="font-display mb-1">Telegram</h3>
-                    <p class="text-sm text-gray-400">Grup Komunitas</p>
-                </a>
-
-                <a href="https://instagram.com/Anolystic" target="_blank" rel="noopener"
-                   class="bg-anol-black p-6 md:p-8 group transition-transform hover:-translate-y-1" style="box-shadow: 6px 6px 0 #fff;">
-                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </div>
-                    <h3 class="font-display mb-1">Instagram</h3>
-                    <p class="text-sm text-gray-400">@Anolystic</p>
-                </a>
-
-                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener"
-                   class="bg-anol-black p-6 md:p-8 group transition-transform hover:-translate-y-1" style="box-shadow: 6px 6px 0 #fff;">
-                    <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    </div>
-                    <h3 class="font-display mb-1">Tokopedia</h3>
-                    <p class="text-sm text-gray-400">Official Store</p>
+    <!-- ═══ PENUTUP: komunitas & kontak ══════════════════════════════════ -->
+    <section id="kontak" class="halftone relative overflow-hidden bg-anol-red py-20 md:py-28">
+        <span id="join-movement" class="absolute top-0" aria-hidden="true"></span>
+        <div class="absolute -left-8 top-1/2 -translate-y-1/2 font-jp font-black text-[14rem] md:text-[20rem] leading-none text-anol-black opacity-[0.12] select-none pointer-events-none" aria-hidden="true" lang="ja">仲間</div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="reveal max-w-3xl">
+                <p class="kicker-pill">Join the Movement</p>
+                <h2 class="section-title text-white ink-shadow mt-6">JADI YANG PERTAMA TAHU.</h2>
+                <p class="text-white font-semibold text-lg md:text-xl mt-6 leading-relaxed">Koleksi terbatas, nggak diproduksi ulang. Ikuti saluran kami untuk info pre-order "Devotion", behind the scenes, dan program reward Token ALT. Pertanyaan atau kerja sama? Hubungi lewat mana saja.</p>
+                <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="btn btn-dark mt-10">
+                    <svg class="icon" aria-hidden="true"><use href="#b-wa"/></svg>
+                    Ikuti Saluran WhatsApp
+                    <span class="sr-only">(tab baru)</span>
                 </a>
             </div>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
+                <li class="reveal" style="--i:0">
+                    <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="card-ink is-interactive !border-anol-black flex items-center gap-4 p-5 h-full">
+                        <span class="inline-flex items-center justify-center w-12 h-12 border-2 border-anol-red text-white flex-shrink-0"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#b-tg"/></svg></span>
+                        <span class="flex-1"><span class="block font-display">Telegram</span><span class="block text-sm text-anol-muted">Grup komunitas</span></span>
+                        <svg class="icon text-anol-muted" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                </li>
+                <li class="reveal" style="--i:1">
+                    <a href="https://instagram.com/Anolystic" target="_blank" rel="noopener" class="card-ink is-interactive !border-anol-black flex items-center gap-4 p-5 h-full">
+                        <span class="inline-flex items-center justify-center w-12 h-12 border-2 border-anol-red text-white flex-shrink-0"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#b-ig"/></svg></span>
+                        <span class="flex-1"><span class="block font-display">Instagram</span><span class="block text-sm text-anol-muted">@anolystic</span></span>
+                        <svg class="icon text-anol-muted" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                </li>
+                <li class="reveal" style="--i:2">
+                    <a href="https://x.com/anolystic" target="_blank" rel="noopener" class="card-ink is-interactive !border-anol-black flex items-center gap-4 p-5 h-full">
+                        <span class="inline-flex items-center justify-center w-12 h-12 border-2 border-anol-red text-white flex-shrink-0"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-x"/></svg></span>
+                        <span class="flex-1"><span class="block font-display">X / Twitter</span><span class="block text-sm text-anol-muted">@anolystic</span></span>
+                        <svg class="icon text-anol-muted" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                </li>
+                <li class="reveal" style="--i:3">
+                    <a href="mailto:anolystic@gmail.com" class="card-ink is-interactive !border-anol-black flex items-center gap-4 p-5 h-full">
+                        <span class="inline-flex items-center justify-center w-12 h-12 border-2 border-anol-red text-white flex-shrink-0"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                        <span class="flex-1 min-w-0"><span class="block font-display">Email</span><span class="block text-sm text-anol-muted [overflow-wrap:anywhere]">anolystic@gmail.com</span></span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-anol-black border-t-4 border-anol-red py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="text-center md:text-left">
-                    <img src="images/logo-full.png" alt="Anolystic" class="h-10 w-auto mx-auto md:mx-0">
-                    <p class="text-gray-500 text-sm mt-2">Gaya gak banyak bicara. <span class="jp text-gray-600 ml-1">異常と神秘</span></p>
+    </main>
+
+    <!-- PARTIAL:footer | jangan edit di sini: edit setup/partials/footer.html lalu jalankan node setup/sync-partials.js -->
+    <footer class="site-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+            <div class="grid gap-12 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <a href="#home" class="inline-block" aria-label="Anolystic, ke beranda">
+                        <img src="images/logo-full.webp" alt="" width="1200" height="433" class="h-12 w-auto" loading="lazy">
+                    </a>
+                    <p class="mt-5 text-anol-muted max-w-xs leading-relaxed">Gaya gak banyak bicara. Streetwear Indonesia: digambar tangan, edisi terbatas, keaslian bisa dibuktikan.</p>
+                    <p class="font-jp font-black text-anol-muted mt-2" lang="ja">異常と神秘</p>
+                    <ul class="flex gap-3 mt-6" aria-label="Media sosial">
+                        <li><a href="https://instagram.com/Anolystic" target="_blank" rel="noopener" class="social-link" aria-label="Instagram @anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-ig"/></svg></a></li>
+                        <li><a href="https://x.com/anolystic" target="_blank" rel="noopener" class="social-link" aria-label="X @anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-x"/></svg></a></li>
+                        <li><a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="social-link" aria-label="Grup Telegram Anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-tg"/></svg></a></li>
+                        <li><a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="social-link" aria-label="Saluran WhatsApp Anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-wa"/></svg></a></li>
+                    </ul>
                 </div>
 
-                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold uppercase tracking-wider">
-                    <a href="verifikasi.html" class="text-anol-red hover:text-white">Cek Keaslian</a>
-                    <a href="koleksi-nft.html" class="text-gray-400 hover:text-white">Galeri</a>
-                    <a href="voting.html" class="text-gray-400 hover:text-white">Voting</a>
-                    <a href="mystic-streets.html" class="text-gray-400 hover:text-white">Game Roblox</a>
-                    <a href="#faq" class="text-gray-400 hover:text-white">FAQ</a>
-                    <a href="#gabung" class="text-gray-400 hover:text-white">Gabung Tim & Kemitraan</a>
-                </div>
-
-                <div class="flex space-x-6">
-                    <a href="https://instagram.com/Anolystic" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors">
-                        <span class="sr-only">Instagram</span>
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                    <a href="https://x.com/anolystic" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors">
-                        <span class="sr-only">X</span>
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
-                    <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors">
-                        <span class="sr-only">Telegram</span>
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                    </a>
-                </div>
+                <nav class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10" aria-label="Tautan footer">
+                    <div>
+                        <p class="footer-heading">Belanja</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="#drop" class="footer-link">Drop Devotion</a></li>
+                            <li><a href="#koleksi" class="footer-link">Koleksi Genesis</a></li>
+                            <li><a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="footer-link">Tokopedia</a></li>
+                            <li><a href="#faq" class="footer-link">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="footer-heading">Ekosistem</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="verifikasi.html" class="footer-link">Cek Keaslian</a></li>
+                            <li><a href="koleksi-nft.html" class="footer-link">Galeri NFT &amp; Lore</a></li>
+                            <li><a href="#token" class="footer-link">Token ALT</a></li>
+                            <li><a href="voting.html" class="footer-link">Voting Komunitas</a></li>
+                            <li><a href="mystic-streets.html" class="footer-link">Game Roblox</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="footer-heading">Anolystic</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="#visi-misi" class="footer-link">Visi &amp; Misi</a></li>
+                            <li><a href="#gabung" class="footer-link">Gabung Tim &amp; Kemitraan</a></li>
+                            <li><a href="#kontak" class="footer-link">Kontak</a></li>
+                            <li><a href="mailto:anolystic@gmail.com" class="footer-link break-all">anolystic@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </nav>
             </div>
 
-            <div class="mt-8 pt-8 border-t border-anol-gray text-center">
-                <p class="text-gray-600 text-sm">© 2026 Anolystic. All rights reserved.</p>
+            <div class="mt-14 pt-6 border-t border-anol-line flex flex-col sm:flex-row sm:justify-between gap-2 text-sm text-anol-muted">
+                <p>&copy; 2026 Anolystic. Semua hak dilindungi.</p>
+                <p>ALT adalah token komunitas, bukan produk investasi.</p>
             </div>
         </div>
     </footer>
+    <!-- /PARTIAL:footer -->
 
-    <!-- Tombol Saluran WhatsApp melayang -->
+    <!-- Tombol Saluran WhatsApp melayang (muncul setelah melewati hero) -->
     <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener"
-       class="wa-float" aria-label="Ikuti Saluran WhatsApp Anolystic" title="Ikuti Saluran WhatsApp Anolystic">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+       class="fab-wa" data-hidden="true" aria-label="Ikuti Saluran WhatsApp Anolystic (tab baru)">
+        <svg class="icon w-7 h-7" aria-hidden="true"><use href="#b-wa"/></svg>
     </a>
 
-    <!-- JavaScript -->
     <script>
-        // Menu mobile
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        // ── Token ALT: tambah ke wallet (MetaMask / Trust Wallet) ──
+        (function () {
+            var ALT_ADDRESS = '0x950Cca77126C29CD8979179Bf2D8E8144478404D';
+            var btn = document.getElementById('alt-wallet-btn');
+            var status = document.getElementById('alt-status');
+            if (!btn) return;
+            var say = function (msg) { status.textContent = msg; };
 
-        // Scroll halus untuk link di halaman yang sama
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    mobileMenu.classList.add('hidden');
+            btn.addEventListener('click', async function () {
+                if (!window.ethereum) {
+                    say('Wallet tidak terdeteksi. Buka website ini lewat browser di aplikasi MetaMask / Trust Wallet, atau tambahkan token manual dengan alamat kontrak di atas.');
+                    return;
+                }
+                btn.disabled = true;
+                btn.setAttribute('aria-busy', 'true');
+                say('Membuka wallet...');
+                try {
+                    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x38' }] });
+                } catch (e) { /* pengguna menolak ganti jaringan / jaringan belum ada → tetap coba tambah token */ }
+                try {
+                    var added = await window.ethereum.request({
+                        method: 'wallet_watchAsset',
+                        params: { type: 'ERC20', options: {
+                            address: ALT_ADDRESS, symbol: 'ALT', decimals: 18,
+                            image: 'https://anolystic.site/favicon.png'
+                        } }
+                    });
+                    say(added ? 'Token ALT ditambahkan ke wallet.' : 'Dibatalkan. Kamu bisa menambahkan token manual dengan alamat kontrak di atas.');
+                } catch (e) {
+                    say('Gagal menambahkan token. Tambahkan manual dengan alamat kontrak: ' + ALT_ADDRESS);
+                } finally {
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
                 }
             });
-        });
-
-        // Animasi muncul saat discroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-        document.querySelectorAll('.animate-fade-in-up').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
-            observer.observe(el);
-        });
-
-        // ── Token ALT: copy alamat & tambah ke MetaMask ──
-        const ALT_ADDRESS = '0x950Cca77126C29CD8979179Bf2D8E8144478404D';
-
-        async function copyAltAddress() {
-            const btn = document.getElementById('alt-copy-btn');
-            try {
-                await navigator.clipboard.writeText(ALT_ADDRESS);
-            } catch (e) {
-                const r = document.createRange();
-                r.selectNode(document.getElementById('alt-address'));
-                window.getSelection().removeAllRanges();
-                window.getSelection().addRange(r);
-                document.execCommand('copy');
-            }
-            btn.textContent = 'Tersalin ✓';
-            setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-        }
-
-        async function addAltToWallet() {
-            if (!window.ethereum) {
-                alert('Wallet tidak terdeteksi. Buka website ini lewat browser di aplikasi MetaMask / Trust Wallet, atau tambahkan token manual dengan alamat kontrak di atas.');
-                return;
-            }
-            try {
-                await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x38' }] });
-            } catch (e) { /* pengguna menolak ganti jaringan / jaringan belum ada → tetap coba tambah token */ }
-            try {
-                await window.ethereum.request({
-                    method: 'wallet_watchAsset',
-                    params: { type: 'ERC20', options: {
-                        address: ALT_ADDRESS, symbol: 'ALT', decimals: 18,
-                        image: 'https://anolystic.site/favicon.png'
-                    } }
-                });
-            } catch (e) {
-                alert('Gagal menambahkan token. Tambahkan manual dengan alamat kontrak: ' + ALT_ADDRESS);
-            }
-        }
+        })();
     </script>
+    <script src="js/site.js" defer></script>
 </body>
 </html>

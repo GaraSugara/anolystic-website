@@ -23,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- ethers.js: membaca data langsung dari BNB Chain (tanpa server) -->
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 
@@ -42,7 +42,7 @@
             background-size: 5px 5px; mix-blend-mode: multiply;
         }
         .ink-shadow { text-shadow: 4px 4px 0 #0a0a0a; }
-        .eyebrow { color: #dc2626; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; }
+        .eyebrow { color: #ef4444; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; }
         .hanko {
             display: inline-flex; align-items: center; justify-content: center;
             background: #dc2626; color: #fff; border: 3px solid #0a0a0a;
@@ -73,28 +73,102 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-anol-black/90 backdrop-blur border-b-2 border-anol-red">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <a href="index.html" class="flex items-center gap-3">
-                    <img src="images/logo-simple.png" alt="Anolystic" class="h-8 md:h-10 w-auto">
-                    <span class="hanko hidden sm:inline-flex w-9 h-9 text-base">異</span>
+    <!-- PARTIAL:header | jangan edit di sini: edit setup/partials/header.html lalu jalankan node setup/sync-partials.js -->
+    <!-- Sprite ikon SVG (gaya Lucide, garis 2px). Pakai: <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> -->
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.53 2.3a.53.53 0 0 1 .94 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+        <symbol id="i-blocks" viewBox="0 0 24 24"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.59 17.41A2 2 0 0 0 2 18.83V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+        <!-- Logo platform (isi penuh) -->
+        <symbol id="b-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+        <symbol id="b-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+        <symbol id="b-ig" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
+        <symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    </svg>
+
+    <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header" id="navbar">
+        <div class="site-header-bar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="index.html" class="flex items-center gap-3 flex-shrink-0 min-h-[44px]" aria-label="Anolystic, ke beranda">
+                <img src="images/logo-mark.png" alt="" width="40" height="40" class="h-9 w-9 md:h-10 md:w-10">
+                <span class="stamp hidden sm:inline-flex w-9 h-9 text-base" aria-hidden="true">異</span>
+            </a>
+
+            <nav class="hidden lg:block" aria-label="Menu utama">
+                <ul class="flex items-center xl:gap-2">
+                    <li><a href="index.html#koleksi" class="site-nav-link">Koleksi</a></li>
+                    <li><a href="verifikasi.html" class="site-nav-link" data-page="verifikasi" aria-current="page">Cek Keaslian</a></li>
+                    <li><a href="koleksi-nft.html" class="site-nav-link" data-page="koleksi-nft">Galeri NFT</a></li>
+                    <li><a href="index.html#token" class="site-nav-link">Token ALT</a></li>
+                    <li><a href="voting.html" class="site-nav-link" data-page="voting">Voting</a></li>
+                    <li><a href="mystic-streets.html" class="site-nav-link" data-page="mystic-streets">Game</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden lg:inline-flex" style="box-shadow:3px 3px 0 #fff">
+                    Belanja
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    <span class="sr-only">(Tokopedia, tab baru)</span>
                 </a>
-                <div class="flex items-center gap-5 text-sm font-bold uppercase tracking-wider">
-                    <a href="index.html" class="text-gray-300 hover:text-anol-red hidden sm:inline">Beranda</a>
-                    <a href="koleksi-nft.html" class="text-gray-300 hover:text-anol-red hidden sm:inline">Galeri</a>
-                    <a href="voting.html" class="text-gray-300 hover:text-anol-red hidden sm:inline">Voting</a>
-                    <a href="mystic-streets.html" class="text-gray-300 hover:text-anol-red hidden sm:inline">Game</a>
-                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener"
-                       class="bg-anol-red hover:bg-anol-red-light text-white px-4 py-2 font-extrabold" style="box-shadow:3px 3px 0 #fff">Shop</a>
-                </div>
+                <button type="button" id="mobile-menu-btn" class="menu-btn lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+                    <svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
             </div>
         </div>
-    </nav>
+
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+        <nav id="mobile-menu" class="site-menu lg:hidden" aria-label="Menu utama (HP)" hidden>
+            <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+                <li><a href="index.html" class="site-menu-link" data-page="index">Beranda</a></li>
+                <li><a href="index.html#koleksi" class="site-menu-link">Koleksi</a></li>
+                <li><a href="verifikasi.html" class="site-menu-link" data-page="verifikasi" aria-current="page">Cek Keaslian</a></li>
+                <li><a href="koleksi-nft.html" class="site-menu-link" data-page="koleksi-nft">Galeri NFT &amp; Lore</a></li>
+                <li><a href="index.html#token" class="site-menu-link">Token ALT</a></li>
+                <li><a href="voting.html" class="site-menu-link" data-page="voting">Voting Komunitas</a></li>
+                <li><a href="mystic-streets.html" class="site-menu-link" data-page="mystic-streets">Game Roblox</a></li>
+                <li><a href="index.html#faq" class="site-menu-link">FAQ</a></li>
+                <li class="pt-4 pb-2">
+                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary w-full">
+                        Belanja di Tokopedia
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- /PARTIAL:header -->
+
+    <main id="main">
 
     <!-- Header + pencarian -->
-    <header class="poster-red grain relative overflow-hidden pt-32 pb-20">
+    <section class="poster-red grain relative overflow-hidden pt-32 pb-20">
         <div class="absolute -right-6 top-1/2 -translate-y-1/2 jp text-[14rem] md:text-[20rem] leading-none text-anol-black opacity-[0.12] select-none pointer-events-none" aria-hidden="true">本物</div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <p class="inline-block bg-anol-black text-white font-extrabold tracking-[0.3em] uppercase text-xs px-4 py-2 mb-6">NFT Anolystic Certified</p>
@@ -108,9 +182,9 @@
                 <button type="submit" class="btn-ink">Cek →</button>
             </form>
         </div>
-    </header>
+    </section>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <!-- Hasil bukti kepemilikan (muncul kalau membuka link dari penjual) -->
         <div id="proof-banner" class="hidden mb-10"></div>
 
@@ -131,9 +205,9 @@
             <!-- Tab pembeli -->
             <div id="tab-buyer" class="bg-anol-dark border-2 border-anol-gray p-6 md:p-8">
                 <ol class="space-y-4 text-gray-300 mb-8">
-                    <li class="flex gap-4"><span class="font-display text-anol-red">01</span><span>Buat kode tantangan di bawah, lalu kirim kodenya ke penjual.</span></li>
-                    <li class="flex gap-4"><span class="font-display text-anol-red">02</span><span>Minta penjual membuka halaman ini di aplikasi wallet-nya (MetaMask / Trust Wallet), pilih <strong class="text-white">Saya Pemilik</strong>, masukkan kodenya, lalu kirim link hasilnya ke kamu.</span></li>
-                    <li class="flex gap-4"><span class="font-display text-anol-red">03</span><span>Buka link itu. Kalau muncul <strong class="text-white">TERBUKTI</strong> dan kodenya sama dengan kode kamu, penjual memang pemilik sertifikat ini.</span></li>
+                    <li class="flex gap-4"><span class="font-display text-anol-red-light">01</span><span>Buat kode tantangan di bawah, lalu kirim kodenya ke penjual.</span></li>
+                    <li class="flex gap-4"><span class="font-display text-anol-red-light">02</span><span>Minta penjual membuka halaman ini di aplikasi wallet-nya (MetaMask / Trust Wallet), pilih <strong class="text-white">Saya Pemilik</strong>, masukkan kodenya, lalu kirim link hasilnya ke kamu.</span></li>
+                    <li class="flex gap-4"><span class="font-display text-anol-red-light">03</span><span>Buka link itu. Kalau muncul <strong class="text-white">TERBUKTI</strong> dan kodenya sama dengan kode kamu, penjual memang pemilik sertifikat ini.</span></li>
                 </ol>
                 <div class="flex flex-col sm:flex-row sm:items-center gap-5">
                     <button id="make-code" class="btn-red">Buat Kode</button>
@@ -167,7 +241,7 @@
             <p class="eyebrow mb-3"><span class="jp tracking-normal mr-2">記録</span> Live dari blockchain</p>
             <h2 class="font-display text-3xl md:text-5xl mb-8">KOLEKSI TERCATAT</h2>
             <div id="collections" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="flex items-center gap-3 text-gray-500"><div class="spinner"></div> Membaca data...</div>
+                <div class="flex items-center gap-3 text-anol-muted"><div class="spinner"></div> Membaca data...</div>
             </div>
         </section>
 
@@ -180,10 +254,10 @@
                     <li>• Nomor sertifikat (di QR label) menunjuk ke NFT itu. Halaman ini menampilkan koleksi, nomor edisi, dan wallet pemiliknya.</li>
                     <li>• Hanya kontrak resmi di bawah yang berlaku. Sertifikat dari kontrak lain bukan produk Anolystic.</li>
                 </ul>
-                <p class="text-xs text-gray-500 mt-5 break-all">Kontrak resmi: <a href="https://bscscan.com/address/0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8" target="_blank" rel="noopener" class="text-white underline">0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8</a></p>
+                <p class="text-xs text-anol-muted mt-5 break-all">Kontrak resmi: <a href="https://bscscan.com/address/0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8" target="_blank" rel="noopener" class="text-white underline">0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8</a></p>
             </div>
             <div class="bg-anol-dark border-2 border-anol-red p-6 md:p-8">
-                <h3 class="font-display text-xl mb-4 text-anol-red">CURIGA PALSU?</h3>
+                <h3 class="font-display text-xl mb-4 text-anol-red-light">CURIGA PALSU?</h3>
                 <ul class="text-gray-400 text-sm space-y-3">
                     <li>• Nomor sertifikat tidak ditemukan, padahal ada di label.</li>
                     <li>• Desain di sertifikat beda dengan kaos yang kamu pegang.</li>
@@ -192,15 +266,67 @@
                 <p class="text-gray-400 text-sm mt-5">Laporkan ke kami lewat <a href="https://ig.me/m/anolystic" target="_blank" rel="noopener" class="text-white underline">DM Instagram</a> atau <a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="text-white underline">grup Telegram</a>, sertakan foto label dan QR.</p>
             </div>
         </section>
+    </div>
+
     </main>
 
-    <footer class="bg-anol-black border-t-4 border-anol-red py-10">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <img src="images/logo-full.png" alt="Anolystic" class="h-10 w-auto mx-auto">
-            <p class="text-gray-500 text-sm mt-3">Gaya gak banyak bicara. <span class="jp text-gray-600 ml-1">異常と神秘</span></p>
-            <p class="text-gray-600 text-xs mt-4">© 2026 Anolystic. All rights reserved.</p>
+    <!-- PARTIAL:footer | jangan edit di sini: edit setup/partials/footer.html lalu jalankan node setup/sync-partials.js -->
+    <footer class="site-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+            <div class="grid gap-12 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <a href="index.html" class="inline-block" aria-label="Anolystic, ke beranda">
+                        <img src="images/logo-full.webp" alt="" width="1200" height="433" class="h-12 w-auto" loading="lazy">
+                    </a>
+                    <p class="mt-5 text-anol-muted max-w-xs leading-relaxed">Gaya gak banyak bicara. Streetwear Indonesia: digambar tangan, edisi terbatas, keaslian bisa dibuktikan.</p>
+                    <p class="font-jp font-black text-anol-muted mt-2" lang="ja">異常と神秘</p>
+                    <ul class="flex gap-3 mt-6" aria-label="Media sosial">
+                        <li><a href="https://instagram.com/Anolystic" target="_blank" rel="noopener" class="social-link" aria-label="Instagram @anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-ig"/></svg></a></li>
+                        <li><a href="https://x.com/anolystic" target="_blank" rel="noopener" class="social-link" aria-label="X @anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-x"/></svg></a></li>
+                        <li><a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="social-link" aria-label="Grup Telegram Anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-tg"/></svg></a></li>
+                        <li><a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="social-link" aria-label="Saluran WhatsApp Anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-wa"/></svg></a></li>
+                    </ul>
+                </div>
+
+                <nav class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10" aria-label="Tautan footer">
+                    <div>
+                        <p class="footer-heading">Belanja</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="index.html#drop" class="footer-link">Drop Devotion</a></li>
+                            <li><a href="index.html#koleksi" class="footer-link">Koleksi Genesis</a></li>
+                            <li><a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="footer-link">Tokopedia</a></li>
+                            <li><a href="index.html#faq" class="footer-link">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="footer-heading">Ekosistem</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="verifikasi.html" class="footer-link">Cek Keaslian</a></li>
+                            <li><a href="koleksi-nft.html" class="footer-link">Galeri NFT &amp; Lore</a></li>
+                            <li><a href="index.html#token" class="footer-link">Token ALT</a></li>
+                            <li><a href="voting.html" class="footer-link">Voting Komunitas</a></li>
+                            <li><a href="mystic-streets.html" class="footer-link">Game Roblox</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="footer-heading">Anolystic</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="index.html#visi-misi" class="footer-link">Visi &amp; Misi</a></li>
+                            <li><a href="index.html#gabung" class="footer-link">Gabung Tim &amp; Kemitraan</a></li>
+                            <li><a href="index.html#kontak" class="footer-link">Kontak</a></li>
+                            <li><a href="mailto:anolystic@gmail.com" class="footer-link break-all">anolystic@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="mt-14 pt-6 border-t border-anol-line flex flex-col sm:flex-row sm:justify-between gap-2 text-sm text-anol-muted">
+                <p>&copy; 2026 Anolystic. Semua hak dilindungi.</p>
+                <p>ALT adalah token komunitas, bukan produk investasi.</p>
+            </div>
         </div>
     </footer>
+    <!-- /PARTIAL:footer -->
 
     <script>
         // ── Konfigurasi ──
@@ -281,7 +407,7 @@
                 rows.forEach((col, i) => {
                     const minted = Number(col.minted), max = Number(col.maxSupply);
                     const card = el('div', 'bg-anol-dark border-2 border-anol-gray p-5');
-                    card.append(el('p', 'text-xs text-gray-500 font-bold uppercase tracking-wider', 'Koleksi #' + i));
+                    card.append(el('p', 'text-xs text-anol-muted font-bold uppercase tracking-wider', 'Koleksi #' + i));
                     card.append(el('p', 'font-display text-lg mt-1 mb-4', col.name));
                     const bar = el('div', 'h-2 bg-anol-black mb-2');
                     const fill = el('div', 'h-2 bg-anol-red');
@@ -293,7 +419,7 @@
                 });
             } catch (e) {
                 box.innerHTML = '';
-                box.append(el('p', 'text-gray-500', 'Gagal terhubung ke BNB Chain. Periksa koneksi internet lalu muat ulang halaman.'));
+                box.append(el('p', 'text-anol-muted', 'Gagal terhubung ke BNB Chain. Periksa koneksi internet lalu muat ulang halaman.'));
             }
         }
 
@@ -314,7 +440,7 @@
             r.innerHTML = '';
             const box = el('div', 'border-4 border-anol-red bg-anol-dark p-6 md:p-10');
             box.style.boxShadow = '10px 10px 0 #dc2626';
-            box.append(el('p', 'font-display text-anol-red text-3xl md:text-5xl mb-4', 'TIDAK DITEMUKAN'));
+            box.append(el('p', 'font-display text-anol-red-light text-3xl md:text-5xl mb-4', 'TIDAK DITEMUKAN'));
             box.append(el('p', 'text-gray-300 text-lg mb-3', `Sertifikat #${id} tidak ada di kontrak resmi Anolystic Certified.`));
             box.append(el('p', 'text-gray-400 text-sm', 'Mungkin nomornya salah ketik, atau sertifikatnya belum diterbitkan. Kalau nomor ini tertulis di label kaos yang kamu pegang, hati-hati: produk itu kemungkinan palsu. Laporkan ke kami.'));
             r.append(box);
@@ -364,7 +490,7 @@
 
             // Detail
             const info = el('div', 'lg:col-span-3');
-            const badge = el('p', 'inline-block bg-green-600 text-white font-extrabold uppercase tracking-wider text-sm px-4 py-2 mb-5', '✓ Sertifikat resmi Anolystic');
+            const badge = el('p', 'inline-block bg-green-700 text-white font-extrabold uppercase tracking-wider text-sm px-4 py-2 mb-5', '✓ Sertifikat resmi Anolystic');
             info.append(badge);
             info.append(el('h2', 'font-display text-3xl md:text-5xl mb-2', (meta && meta.name) || col.name));
             info.append(el('p', 'text-gray-400 mb-8', `Sertifikat #${id}`));
@@ -372,8 +498,8 @@
             const grid = el('div', 'grid grid-cols-2 gap-4 mb-8');
             const stat = (label, value, red) => {
                 const b = el('div', 'border-2 border-anol-gray p-4');
-                b.append(el('p', 'text-xs text-gray-500 uppercase font-bold tracking-wider mb-1', label));
-                b.append(el('p', 'font-display text-xl ' + (red ? 'text-anol-red' : 'text-white'), value));
+                b.append(el('p', 'text-xs text-anol-muted uppercase font-bold tracking-wider mb-1', label));
+                b.append(el('p', 'font-display text-xl ' + (red ? 'text-anol-red-light' : 'text-white'), value));
                 return b;
             };
             grid.append(stat('Nomor Edisi', `#${edition} / ${col.maxSupply}`, true));
@@ -388,7 +514,7 @@
             }
 
             const ownerRow = el('div', 'bg-anol-dark border-2 border-anol-gray p-4 mb-6');
-            ownerRow.append(el('p', 'text-xs text-gray-500 uppercase font-bold tracking-wider mb-1', 'Wallet pemilik saat ini'));
+            ownerRow.append(el('p', 'text-xs text-anol-muted uppercase font-bold tracking-wider mb-1', 'Wallet pemilik saat ini'));
             const ownerLink = el('a', 'text-white underline break-all font-mono text-sm', owner);
             ownerLink.href = 'https://bscscan.com/address/' + owner;
             ownerLink.target = '_blank'; ownerLink.rel = 'noopener';
@@ -521,5 +647,6 @@
         }
         loadCollections();
     </script>
+    <script src="js/site.js" defer></script>
 </body>
 </html>

@@ -114,11 +114,19 @@
         .faq-item[open] { border-color: #dc2626; }
         .faq-item summary:hover .faq-q { color: #ef4444; }
 
+        /* Hero masuk (sekali saat dibuka): singa "meresap" seperti tinta → panel naga jatuh → cap 龍 dicap.
+           Hanya opacity/transform. Mati otomatis jika pengguna memilih "kurangi gerak". */
+        @keyframes ink-in { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: none; } }
+        @keyframes panel-drop { from { opacity: 0; transform: translateY(-36px) rotate(-10deg); } to { opacity: 1; transform: translateY(0) rotate(-3deg); } }
+        .hero-lion { animation: ink-in 1000ms cubic-bezier(.2,.7,.2,1) both; }
+        .hero-panel { animation: panel-drop 640ms cubic-bezier(.2,.7,.2,1) 280ms both; }
+        .hero-panel .stamp { animation: stamp-press 460ms cubic-bezier(.3,1.3,.5,1) 820ms both; }
+
         /* Garis waktu roadmap */
         .timeline-dot { width: 18px; height: 18px; border: 3px solid #0a0a0a; outline: 2px solid currentColor; }
     </style>
     <!-- CSS Tailwind yang sudah jadi, dimuat SETELAH <style> agar urutannya sama seperti Tailwind CDN dulu (lihat PANDUAN_WEBSITE.txt) -->
-    <link rel="stylesheet" href="css/style.css?v=f865e600">
+    <link rel="stylesheet" href="css/style.css?v=6a6f4ab2">
 </head>
 <body>
     <!-- PARTIAL:header | jangan edit di sini: edit setup/partials/header.html lalu jalankan node setup/sync-partials.js -->
@@ -256,8 +264,8 @@
                  - Naga: Utagawa Kuniyoshi, "Dragon", ±1831 (Wikimedia Commons) -->
             <figure class="lg:col-span-5 relative h-[320px] sm:h-[470px] lg:h-[620px] m-0">
                 <img src="images/hero-singa-hokusai.jpg" alt="" width="1100" height="848"
-                     class="tee-ink absolute right-[-12%] top-0 w-[108%] max-w-none select-none pointer-events-none">
-                <div class="absolute left-0 bottom-10 sm:bottom-12 w-[42%] isolate bg-anol-red border-4 border-white -rotate-3" style="box-shadow: 8px 8px 0 #0a0a0a;" aria-hidden="true">
+                     class="hero-lion tee-ink absolute right-[-12%] top-0 w-[108%] max-w-none select-none pointer-events-none">
+                <div class="hero-panel absolute left-0 bottom-10 sm:bottom-12 w-[42%] isolate bg-anol-red border-4 border-white -rotate-3" style="box-shadow: 8px 8px 0 #0a0a0a;" aria-hidden="true">
                     <img src="images/hero-naga-kuniyoshi.jpg" alt="" width="680" height="1004" class="tee-ink block w-full h-auto select-none pointer-events-none">
                     <span class="stamp absolute -top-5 -right-5 w-14 h-14 text-2xl lg:w-16 lg:h-16 lg:text-3xl" lang="ja">龍</span>
                 </div>
@@ -325,6 +333,20 @@
                         <dd class="font-display text-3xl md:text-4xl text-anol-red-light tabular">1</dd>
                     </div>
                 </dl>
+
+                <!-- Jumlah sertifikat Devotion, dibaca live dari BNB Chain. Sengaja tersembunyi
+                     selama masih 0; muncul otomatis begitu sertifikat pertama terbit (lihat skrip di bawah). -->
+                <div id="devotion-live" class="mt-3 border-2 border-anol-gray p-4" hidden>
+                    <div class="flex items-baseline justify-between gap-4">
+                        <p class="text-xs text-anol-muted uppercase font-bold tracking-wider flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 bg-anol-red-light" aria-hidden="true"></span>Sertifikat terbit · live dari BNB Chain
+                        </p>
+                        <p class="font-display text-2xl tabular whitespace-nowrap"><span data-live-count>0</span><span class="text-anol-muted text-lg"> / <span data-live-max>200</span></span></p>
+                    </div>
+                    <div class="h-2 bg-anol-gray mt-3 overflow-hidden" role="progressbar" aria-label="Sertifikat Devotion yang sudah terbit" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0">
+                        <div class="h-full bg-anol-red origin-left" data-live-bar style="transform:scaleX(0);transition:transform 1100ms cubic-bezier(.2,.7,.2,1)"></div>
+                    </div>
+                </div>
 
                 <p class="text-anol-muted mt-8 measure">
                     Setiap kaos punya nomor edisi sendiri dan sertifikat keaslian <strong class="text-white">NFT Anolystic Certified</strong>.
@@ -992,6 +1014,66 @@
                     btn.removeAttribute('aria-busy');
                 }
             });
+        })();
+
+        // ── Devotion: jumlah sertifikat live dari BNB Chain ──
+        // Panggilan JSON-RPC langsung (tanpa library): collections(1) di kontrak NFT Anolystic Certified.
+        // Hasil: [offset nama, maxSupply, minted, exists]. Kotak hanya ditampilkan kalau minted > 0.
+        (function () {
+            var box = document.getElementById('devotion-live');
+            if (!box || !window.fetch) return;
+            var CALL = { to: '0xf481fA14111347Eed9Aa56fd16e6cfe132F161d8', data: '0xfdbda0ec' + new Array(64).join('0') + '1' };
+            var RPCS = ['https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.binance.org', 'https://bsc-rpc.publicnode.com'];
+            var word = function (hex, i) { return parseInt(hex.slice(2 + i * 64, 2 + (i + 1) * 64), 16); };
+
+            var show = function (minted, max) {
+                if (!(minted > 0) || !(max > 0)) return;
+                var countEl = box.querySelector('[data-live-count]');
+                var bar = box.querySelector('[data-live-bar]');
+                var meter = box.querySelector('[role="progressbar"]');
+                box.querySelector('[data-live-max]').textContent = max;
+                meter.setAttribute('aria-valuemax', max);
+                meter.setAttribute('aria-valuenow', minted);
+                box.hidden = false;
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var run = function () {
+                    bar.style.transform = 'scaleX(' + Math.min(minted / max, 1) + ')';
+                    if (reduce) { countEl.textContent = minted; return; }
+                    var t0 = performance.now(), dur = 1100;
+                    var step = function (now) {
+                        var p = Math.min((now - t0) / dur, 1);
+                        countEl.textContent = Math.round((1 - Math.pow(1 - p, 3)) * minted);
+                        if (p < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                };
+                // mulai menghitung saat kotaknya terlihat di layar
+                var check = function () {
+                    if (box.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                        window.removeEventListener('scroll', check);
+                        run();
+                    }
+                };
+                window.addEventListener('scroll', check, { passive: true });
+                check();
+            };
+
+            var ask = function (k) {
+                if (k >= RPCS.length) return;                 // semua RPC gagal: kotak tetap tersembunyi
+                var ctrl = window.AbortController ? new AbortController() : null;
+                var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+                fetch(RPCS[k], {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [CALL, 'latest'] }),
+                    signal: ctrl ? ctrl.signal : undefined
+                }).then(function (r) { return r.json(); }).then(function (j) {
+                    clearTimeout(timer);
+                    if (!j || typeof j.result !== 'string' || j.result.length < 2 + 64 * 4) throw new Error('hasil tidak valid');
+                    show(word(j.result, 2), word(j.result, 1));
+                }).catch(function () { clearTimeout(timer); ask(k + 1); });
+            };
+            ask(0);
         })();
     </script>
     <script src="js/site.js?v=f450d6a8" defer></script>

@@ -1,0 +1,114 @@
+/* Anolystic: skrip bersama semua halaman.
+   - Menu HP (aria-expanded, tombol Esc, fokus kembali ke tombol)
+   - Bar kemajuan baca di bawah header
+   - Animasi muncul saat discroll (.reveal), mati otomatis jika pengguna memilih "kurangi gerak"
+   - Tombol salin: <button data-copy="teks" data-copy-status="id-elemen-status">
+   - Tombol WhatsApp melayang (.fab-wa) disembunyikan selama hero ([data-hero]) terlihat */
+(function () {
+    'use strict';
+
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ── Menu HP ── */
+    var menuBtn = document.getElementById('mobile-menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    if (menuBtn && menu) {
+        var icon = menuBtn.querySelector('use');
+        var setMenu = function (open, returnFocus) {
+            menu.hidden = !open;
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+            if (icon) icon.setAttribute('href', open ? '#i-x' : '#i-menu');
+            if (!open && returnFocus) menuBtn.focus();
+        };
+        menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+        menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menu.hidden) setMenu(false, true);
+        });
+        if (window.matchMedia) {
+            var desktop = window.matchMedia('(min-width: 1024px)');
+            var onChange = function (m) { if (m.matches) setMenu(false); };
+            if (desktop.addEventListener) desktop.addEventListener('change', onChange);
+            else if (desktop.addListener) desktop.addListener(onChange);
+        }
+    }
+
+    /* ── Bar kemajuan baca ── */
+    var bar = document.querySelector('.scroll-progress > span');
+    if (bar) {
+        var ticking = false;
+        var paint = function () {
+            var max = root.scrollHeight - window.innerHeight;
+            var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+            bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+            ticking = false;
+        };
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(paint); }
+        }, { passive: true });
+        window.addEventListener('resize', paint, { passive: true });
+        paint();
+    }
+
+    /* ── Animasi muncul ── */
+    var reveals = document.querySelectorAll('.reveal');
+    if (reveals.length && !reduceMotion && 'IntersectionObserver' in window) {
+        root.classList.add('reveal-ready');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ── Tombol salin ── */
+    var fallbackCopy = function (text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+    };
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy]');
+        if (!btn) return;
+        var text = btn.getAttribute('data-copy');
+        var label = btn.querySelector('[data-copy-label]');
+        var status = document.getElementById(btn.getAttribute('data-copy-status') || '');
+        var done = function (ok) {
+            if (label) {
+                if (!label.dataset.original) label.dataset.original = label.textContent;
+                label.textContent = ok ? 'Tersalin' : 'Gagal';
+                clearTimeout(btn._copyTimer);
+                btn._copyTimer = setTimeout(function () { label.textContent = label.dataset.original; }, 2200);
+            }
+            if (status) status.textContent = ok ? 'Alamat tersalin ke clipboard.' : 'Gagal menyalin otomatis. Salin manual dari kotak alamat.';
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+            done(fallbackCopy(text));
+        }
+    });
+
+    /* ── Tombol WhatsApp melayang ── */
+    var fab = document.querySelector('.fab-wa');
+    var hero = document.querySelector('[data-hero]');
+    if (fab && hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            fab.setAttribute('data-hidden', entries[0].isIntersecting ? 'true' : 'false');
+        }).observe(hero);
+    }
+})();

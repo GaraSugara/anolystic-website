@@ -1,0 +1,277 @@
+/* ==========================================================================
+   ANOLYSTIC DESIGN SYSTEM — "Tinta & Merah Poster"
+   Dibuat 28 Nov 2026 mengikuti skill ui-ux-pro-max
+   (gaya: Brutalism untuk brand counter-culture, pola: Scroll-Triggered Storytelling).
+
+   File ini dibangun jadi css/style.css. Setelah mengubah file ini, jalankan:
+   npx tailwindcss@3.4.17 -c setup/tailwind.config.js -i setup/tailwind-input.css -o css/style.css --minify
+
+   Aturan pokok (jangan dilanggar):
+   - Warna: pakai token (anol-*) atau var(--c-*), jangan hex acak per halaman.
+   - Teks kecil merah di latar gelap = anol-red-light, bukan anol-red (kontras).
+   - Teks sekunder = anol-muted (gelap) / anol-stone (kertas). Jangan gray-500/600.
+   - Ikon = SVG (lihat sprite di nav), jangan emoji.
+   - Satu tombol utama (btn-primary) per layar; sisanya btn-outline / tautan.
+   ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Warna */
+        --c-ink: #0a0a0a;
+        --c-ink-2: #141414;
+        --c-ink-3: #1f1f1f;
+        --c-line: #2e2e2e;
+        --c-text: #fafafa;
+        --c-muted: #a3a3a3;
+        --c-red: #dc2626;
+        --c-red-hi: #ef4444;
+        --c-red-deep: #b91c1c;
+        --c-paper: #f2efe8;
+        --c-stone: #57534e;
+        /* Gerak */
+        --dur-fast: 150ms;
+        --dur-base: 240ms;
+        --dur-reveal: 560ms;
+        --ease-out: cubic-bezier(.2, .7, .2, 1);
+        /* Bayangan cetak (keras, tanpa blur) */
+        --shadow-sm: 3px 3px 0;
+        --shadow-md: 6px 6px 0;
+        --shadow-lg: 10px 10px 0;
+        /* Lapisan (z-index) */
+        --z-raised: 10;
+        --z-fab: 30;
+        --z-nav: 40;
+        --z-skip: 100;
+        --nav-h: 80px;
+        color-scheme: dark;
+    }
+
+    html {
+        scroll-padding-top: calc(var(--nav-h) + 16px);
+        -webkit-text-size-adjust: 100%;
+    }
+
+    a, button, summary, [role="button"], label[for] {
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+
+    /* Fokus keyboard yang jelas di semua halaman */
+    :focus-visible {
+        outline: 3px solid var(--c-text);
+        outline-offset: 3px;
+    }
+    .on-paper :focus-visible { outline-color: var(--c-ink); }
+
+    ::selection { background: var(--c-red); color: #fff; }
+
+    /* Hormati pengguna yang mematikan animasi */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 1ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 1ms !important;
+            scroll-behavior: auto !important;
+        }
+        .animate-fade-in-up { opacity: 1 !important; transform: none !important; }
+    }
+}
+
+@layer components {
+    /* ── Skip link ─────────────────────────────────────────── */
+    .skip-link {
+        position: fixed; left: 16px; top: -100px; z-index: var(--z-skip);
+        background: var(--c-text); color: var(--c-ink);
+        padding: 12px 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .875rem;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ── Ikon SVG (garis, gaya Lucide) ─────────────────────── */
+    .icon {
+        width: 1.25em; height: 1.25em; flex-shrink: 0;
+        fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .icon-fill { fill: currentColor; stroke: none; }
+
+    /* ── Header & navigasi ─────────────────────────────────── */
+    .site-header {
+        position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+        /* Hitam solid: blur hanya untuk menandai latar yang bisa ditutup (aturan skill), bukan hiasan */
+        background: var(--c-ink);
+        border-bottom: 2px solid var(--c-red);
+    }
+    .site-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h); }
+
+    .stamp {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--c-red); color: #fff; border: 3px solid var(--c-ink);
+        font-family: 'Noto Sans JP', sans-serif; font-weight: 900; line-height: 1;
+        transform: rotate(-8deg);
+    }
+
+    .site-nav-link {
+        position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+        color: #d4d4d4; font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap;
+        transition: color var(--dur-fast) ease;
+    }
+    .site-nav-link::after {
+        content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 3px; background: var(--c-red);
+        transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out);
+    }
+    .site-nav-link:hover { color: #fff; }
+    .site-nav-link:hover::after, .site-nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    .site-nav-link[aria-current="page"] { color: #fff; }
+
+    .menu-btn {
+        display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+        color: #fff; border: 2px solid var(--c-line); transition: border-color var(--dur-fast) ease;
+    }
+    .menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--c-red); }
+
+    .site-menu { border-top: 1px solid var(--c-line); background: var(--c-ink); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; }
+    .site-menu-link {
+        display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 12px;
+        color: #e5e5e5; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .9375rem;
+        border-bottom: 1px solid var(--c-ink-3);
+    }
+    .site-menu-link:hover { background: var(--c-ink-3); color: #fff; }
+    .site-menu-link[aria-current="page"] { color: #fff; box-shadow: inset 4px 0 0 var(--c-red); }
+
+    /* Bar kemajuan baca (pola storytelling) */
+    .scroll-progress { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; pointer-events: none; }
+    .scroll-progress > span {
+        display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0);
+    }
+
+    /* ── Tombol ────────────────────────────────────────────── */
+    .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+        min-height: 52px; padding: .875rem 1.75rem;
+        font-weight: 800; font-size: .875rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .1em; text-align: center;
+        border: 2px solid transparent;
+        transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn .icon { width: 1.15em; height: 1.15em; }
+    .btn-sm { min-height: 44px; padding: .5rem 1.1rem; font-size: .8125rem; }
+
+    /* Utama: merah. Di latar merah pakai btn-dark. */
+    .btn-primary { background: var(--c-red); color: #fff; border-color: var(--c-ink); box-shadow: var(--shadow-md) #fff; }
+    .btn-primary:hover { background: var(--c-red-deep); }
+    .btn-dark { background: var(--c-ink); color: #fff; border-color: var(--c-ink); box-shadow: var(--shadow-md) #fff; }
+    .btn-dark:hover { background: var(--c-ink-3); }
+    .btn-light { background: #fff; color: var(--c-ink); border-color: var(--c-ink); box-shadow: var(--shadow-md) var(--c-ink); }
+    .btn-light:hover { background: var(--c-paper); }
+    .on-paper .btn-primary { box-shadow: var(--shadow-md) var(--c-ink); }
+    @media (hover: hover) {
+        .btn-primary:hover, .btn-dark:hover, .btn-light:hover { transform: translate(-2px, -2px); }
+        .btn-primary:hover, .btn-dark:hover { box-shadow: 8px 8px 0 #fff; }
+        .btn-light:hover, .on-paper .btn-primary:hover { box-shadow: 8px 8px 0 var(--c-ink); }
+    }
+    /* Sekunder: garis */
+    .btn-outline { background: transparent; color: currentColor; border-color: currentColor; }
+    .btn-outline:hover { background: #fff; color: var(--c-ink); border-color: #fff; }
+    .on-paper .btn-outline:hover { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+    .btn[aria-disabled="true"], .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* Tautan teks dengan panah */
+    .link-arrow {
+        display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+        font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .875rem;
+        text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+        transition: text-decoration-color var(--dur-fast) ease;
+    }
+    .link-arrow .icon { transition: transform var(--dur-fast) ease; }
+    .link-arrow:hover .icon { transform: translateX(3px); }
+    .link-inline { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--c-red-hi); text-decoration-thickness: 2px; }
+    .link-inline:hover { color: var(--c-red-hi); }
+
+    /* ── Label & judul section ─────────────────────────────── */
+    .kicker {
+        display: inline-flex; align-items: center; gap: .6rem;
+        color: var(--c-red-hi); font-weight: 800; font-size: .8125rem; letter-spacing: .24em; text-transform: uppercase;
+    }
+    .on-paper .kicker { color: var(--c-red-deep); }
+    .kicker-pill {
+        display: inline-block; background: var(--c-ink); color: #fff;
+        font-weight: 800; font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; padding: .55rem 1rem;
+    }
+    .chapter-no {
+        font-family: 'Dela Gothic One', 'Inter', sans-serif; font-size: .875rem; letter-spacing: .04em;
+        color: #fff; background: var(--c-red); padding: .3rem .55rem; line-height: 1;
+    }
+    .section-title {
+        font-family: 'Dela Gothic One', 'Inter', sans-serif; line-height: 1.05; letter-spacing: .005em;
+        font-size: clamp(2.25rem, 5.5vw, 4.25rem); text-wrap: balance;
+    }
+    .rule-red { width: 72px; height: 6px; background: var(--c-red); }
+    .measure { max-width: 65ch; }
+
+    /* ── Kartu ─────────────────────────────────────────────── */
+    .card-ink {
+        background: var(--c-ink-2); border: 2px solid var(--c-ink-3);
+        transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
+    }
+    .card-paper {
+        background: #fff; color: var(--c-ink); border: 2px solid var(--c-ink); box-shadow: var(--shadow-md) var(--c-ink);
+        transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+    }
+    @media (hover: hover) {
+        .card-ink.is-interactive:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--c-red); border-color: var(--c-red); }
+        .card-paper.is-interactive:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--c-red); }
+    }
+
+    /* ── Tekstur halftone ──────────────────────────────────── */
+    .halftone, .halftone-dark { position: relative; isolation: isolate; }
+    .halftone::before, .halftone-dark::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+    }
+    .halftone::before {
+        background-image: radial-gradient(rgba(10, 10, 10, .22) 1px, transparent 1.3px);
+        background-size: 5px 5px; mix-blend-mode: multiply;
+    }
+    .halftone-dark::before {
+        background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.3px);
+        background-size: 6px 6px;
+    }
+
+    /* ── Animasi muncul saat discroll ──────────────────────── */
+    /* Hanya aktif setelah js/site.js menambah class .reveal-ready di <html>.
+       Kalau JS gagal dimuat atau pengguna memilih "kurangi gerak", konten langsung tampil.
+       Jangan pakai .reveal di hero (layar pertama). --i = urutan untuk jeda bertahap. */
+    .reveal-ready .reveal {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 45ms);
+    }
+    .reveal-ready .reveal.is-in { opacity: 1; transform: none; }
+
+    /* ── Tombol WhatsApp melayang ──────────────────────────── */
+    .fab-wa {
+        position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: var(--z-fab);
+        width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+        background: #128c4a; color: #fff; border: 2px solid var(--c-ink); box-shadow: 4px 4px 0 var(--c-ink);
+        transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) ease;
+    }
+    .fab-wa[data-hidden="true"] { opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden; }
+    @media (hover: hover) { .fab-wa:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--c-ink); } }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    .site-footer { background: var(--c-ink); border-top: 4px solid var(--c-red); }
+    .footer-heading { font-size: .75rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--c-red-hi); }
+    .footer-link { display: inline-flex; align-items: center; min-height: 36px; color: #d4d4d4; font-size: .9375rem; transition: color var(--dur-fast) ease; }
+    .footer-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .social-link {
+        display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+        color: #d4d4d4; border: 2px solid var(--c-line);
+        transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    }
+    .social-link:hover { color: #fff; border-color: #fff; }
+
+    /* Angka data rata (harga, supply, tanggal) */
+    .tabular { font-variant-numeric: tabular-nums; }
+}

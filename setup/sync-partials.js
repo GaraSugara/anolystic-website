@@ -23,6 +23,7 @@ const PAGES = [
     { file: 'verifikasi.html', page: 'verifikasi' },
     { file: 'voting.html', page: 'voting' },
     { file: 'mystic-streets.html', page: 'mystic-streets' },
+    { file: 'gang.html', page: 'gang' },
 ];
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');

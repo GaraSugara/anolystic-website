@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anolystic Gang | Seragam Geng Anolystic</title>
+    <meta name="description" content="Anolystic Gang: seragam buat geng Anolystic. Jaket hoodie, kaos oversize, dan tiga celana hitam pudar dengan bordir abu dan logo kelelawar bermahkota. Public Collection, masih tahap desain.">
+    <link rel="canonical" href="https://anolystic.site/gang.html">
+    <meta name="robots" content="index, follow">
+    <!-- Favicon - semua ukuran agar Google & browser bisa baca -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="msapplication-TileImage" content="/favicon-192.png">
+    <meta name="msapplication-TileColor" content="#0a0a0a">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://anolystic.site/gang.html">
+    <meta property="og:title" content="Anolystic Gang | Seragam Geng Anolystic">
+    <meta property="og:description" content="Jaket, kaos, dan tiga celana hitam pudar dengan logo kelelawar bermahkota. Seragam buat geng Anolystic.">
+    <meta property="og:image" content="https://anolystic.site/images/og-gang.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://anolystic.site/images/og-gang.jpg">
+
+    <!-- Font: Dela Gothic One (judul poster), Inter (teks), Noto Sans JP (kanji) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Gaya khusus halaman Gang. Komponen bersama (tombol, menu, kartu, warna) ada di css/style.css -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #fafafa; overflow-x: hidden; }
+        .ink-shadow { text-shadow: 4px 4px 0 #0a0a0a; }
+        .ink-shadow-red { text-shadow: 4px 4px 0 #dc2626; }
+        .vertical { writing-mode: vertical-rl; text-orientation: upright; }
+        .kanji-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(239, 68, 68, .45); }
+
+        /* Hero masuk (sekali saat dibuka): foto jaket "dicetak" lalu cap 組 dicap. Mati otomatis jika "kurangi gerak". */
+        @keyframes print-in { from { opacity: 0; transform: translateY(-24px) rotate(-6deg); } to { opacity: 1; transform: rotate(-2deg); } }
+        .hero-print { animation: print-in 640ms cubic-bezier(.2,.7,.2,1) both; }
+        .hero-print .stamp { animation: stamp-press 460ms cubic-bezier(.3,1.3,.5,1) 560ms both; }
+
+        /* Tombol perbesar papan desain */
+        .zoom-btn { position: relative; display: block; width: 100%; text-align: left; }
+        .zoom-btn img { display: block; width: 100%; height: auto; }
+        .zoom-hint {
+            position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: .45rem;
+            background: #0a0a0a; color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+            padding: .55rem .8rem; border: 2px solid #fff;
+        }
+        @media (hover: hover) { .zoom-btn:hover .zoom-hint { background: #dc2626; } }
+
+        /* Lightbox papan desain (dialog bawaan browser: Esc & fokus diurus browser) */
+        .lightbox { padding: 0; border: 3px solid #fff; background: #0a0a0a; color: #fafafa; max-width: min(1320px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; }
+        .lightbox::backdrop { background: rgba(10, 10, 10, .9); }
+        .lightbox img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 104px); margin: 0 auto; }
+        .lightbox-bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; background: #0a0a0a; border-bottom: 2px solid #1f1f1f; }
+    </style>
+    <!-- CSS Tailwind yang sudah jadi, dimuat SETELAH <style> agar urutannya sama seperti Tailwind CDN dulu (lihat PANDUAN_WEBSITE.txt) -->
+    <link rel="stylesheet" href="css/style.css?v=2620d931">
+</head>
+<body>
+    <!-- PARTIAL:header | jangan edit di sini: edit setup/partials/header.html lalu jalankan node setup/sync-partials.js -->
+    <!-- Sprite ikon SVG (gaya Lucide, garis 2px). Pakai: <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> -->
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.53 2.3a.53.53 0 0 1 .94 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+        <symbol id="i-blocks" viewBox="0 0 24 24"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.59 17.41A2 2 0 0 0 2 18.83V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+        <!-- Logo platform (isi penuh) -->
+        <symbol id="b-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+        <symbol id="b-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+        <symbol id="b-ig" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
+        <symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    </svg>
+
+    <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header" id="navbar">
+        <div class="site-header-bar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="index.html" class="flex items-center gap-3 flex-shrink-0 min-h-[44px]" aria-label="Anolystic, ke beranda">
+                <img src="images/logo-mark.png" alt="" width="40" height="40" class="h-9 w-9 md:h-10 md:w-10">
+                <span class="stamp hidden sm:inline-flex w-9 h-9 text-base" aria-hidden="true">異</span>
+            </a>
+
+            <nav class="hidden lg:block" aria-label="Menu utama">
+                <ul class="flex items-center xl:gap-2">
+                    <li><a href="index.html#koleksi" class="site-nav-link">Koleksi</a></li>
+                    <li><a href="gang.html" class="site-nav-link" data-page="gang" aria-current="page">Gang</a></li>
+                    <li><a href="verifikasi.html" class="site-nav-link" data-page="verifikasi">Cek Keaslian</a></li>
+                    <li><a href="koleksi-nft.html" class="site-nav-link" data-page="koleksi-nft">Galeri NFT</a></li>
+                    <li><a href="index.html#token" class="site-nav-link">Token ALT</a></li>
+                    <li><a href="voting.html" class="site-nav-link" data-page="voting">Voting</a></li>
+                    <li><a href="mystic-streets.html" class="site-nav-link" data-page="mystic-streets">Game</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden lg:inline-flex" style="box-shadow:3px 3px 0 #fff">
+                    Belanja
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    <span class="sr-only">(Tokopedia, tab baru)</span>
+                </a>
+                <button type="button" id="mobile-menu-btn" class="menu-btn lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+                    <svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+        <nav id="mobile-menu" class="site-menu lg:hidden" aria-label="Menu utama (HP)" hidden>
+            <ul class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+                <li><a href="index.html" class="site-menu-link" data-page="index">Beranda</a></li>
+                <li><a href="index.html#koleksi" class="site-menu-link">Koleksi</a></li>
+                <li><a href="gang.html" class="site-menu-link" data-page="gang" aria-current="page">Anolystic Gang</a></li>
+                <li><a href="verifikasi.html" class="site-menu-link" data-page="verifikasi">Cek Keaslian</a></li>
+                <li><a href="koleksi-nft.html" class="site-menu-link" data-page="koleksi-nft">Galeri NFT &amp; Lore</a></li>
+                <li><a href="index.html#token" class="site-menu-link">Token ALT</a></li>
+                <li><a href="voting.html" class="site-menu-link" data-page="voting">Voting Komunitas</a></li>
+                <li><a href="mystic-streets.html" class="site-menu-link" data-page="mystic-streets">Game Roblox</a></li>
+                <li><a href="index.html#faq" class="site-menu-link">FAQ</a></li>
+                <li class="pt-4 pb-2">
+                    <a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="btn btn-primary w-full">
+                        Belanja di Tokopedia
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- /PARTIAL:header -->
+
+    <main id="main">
+
+    <!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+    <section class="halftone relative overflow-hidden bg-anol-red pt-20">
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-y-12 gap-x-10 items-center py-14 lg:py-24">
+            <div class="lg:col-span-6 relative z-[2]">
+                <p class="kicker-pill">Public Collection · <span class="font-jp font-black tracking-normal" lang="ja">仲間</span></p>
+                <h1 class="font-display text-white ink-shadow text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[3.4rem] xl:text-7xl mt-8 [text-wrap:balance]">
+                    ANOLYSTIC GANG
+                </h1>
+                <p class="font-display text-anol-black text-xl sm:text-2xl mt-5">Snapping our way through life.</p>
+                <p class="text-white font-semibold text-lg max-w-lg mt-6 leading-relaxed">
+                    Seragam buat geng Anolystic. Hitam pudar, bordir abu, dan logo kelelawar bermahkota di setiap potong:
+                    satu jaket, satu kaos, dan tiga celana yang dirancang untuk dipakai bareng.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
+                    <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="btn btn-dark">
+                        <svg class="icon" aria-hidden="true"><use href="#b-wa"/></svg>
+                        Kabari Saat Rilis
+                        <span class="sr-only">(Saluran WhatsApp, tab baru)</span>
+                    </a>
+                    <a href="#seragam" class="link-arrow text-white self-start sm:self-auto">
+                        Lihat 5 desain
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <figure class="lg:col-span-6 relative m-0 px-2 sm:px-6 lg:px-0">
+                <div class="hero-print relative bg-white border-4 border-white -rotate-2" style="box-shadow: 12px 12px 0 #0a0a0a;">
+                    <img src="images/gang-jaket-utama.webp" width="1090" height="715" fetchpriority="high"
+                         alt="Jaket Gang tampak depan dan belakang: hoodie hitam washed dengan logo kelelawar di dada dan tulisan ANOLYSTIC gothic di punggung"
+                         class="block w-full h-auto">
+                    <span class="stamp absolute -top-6 -right-4 w-16 h-16 text-3xl lg:w-20 lg:h-20 lg:text-4xl" aria-hidden="true" lang="ja">組</span>
+                </div>
+                <figcaption class="mt-6 inline-block bg-anol-black text-white text-xs font-extrabold uppercase tracking-[0.2em] px-3 py-2">01 · Jaket Gang, depan &amp; belakang</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Fakta singkat -->
+    <div class="bg-anol-black border-b-2 border-anol-gray">
+        <ul class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 text-sm font-bold text-white">
+            <li class="flex items-center gap-3 py-4 sm:pr-6 border-b sm:border-b-0 sm:border-r border-anol-gray"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#i-hash"/></svg>5 desain: 1 jaket, 1 kaos, 3 celana</li>
+            <li class="flex items-center gap-3 py-4 sm:px-6 border-b sm:border-b-0 sm:border-r border-anol-gray"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#i-pencil"/></svg>Tahap desain, belum dijual</li>
+            <li class="flex items-center gap-3 py-4 sm:pl-6"><svg class="icon text-anol-red-light" aria-hidden="true"><use href="#b-wa"/></svg>Rilis diumumkan di saluran WA</li>
+        </ul>
+    </div>
+
+    <!-- ═══ KENAPA GANG ═════════════════════════════════════════════════ -->
+    <section class="halftone-dark relative overflow-hidden bg-anol-black py-20 md:py-28">
+        <div class="absolute -right-8 top-10 font-jp font-black text-[12rem] md:text-[18rem] leading-none kanji-outline select-none pointer-events-none" aria-hidden="true" lang="ja">組</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="reveal max-w-3xl mb-14">
+                <p class="kicker">Geng, bukan pelanggan</p>
+                <h2 class="section-title ink-shadow-red mt-5">SATU GENG, SATU SERAGAM.</h2>
+                <p class="text-anol-muted text-lg leading-relaxed mt-6 measure">
+                    Koleksi Genesis dan Devotion adalah karya ilustrasi edisi terbatas. Anolystic Gang beda: ini baju harian
+                    untuk kamu yang merasa bagian dari Anolystic. Tanpa gambar besar, cukup tanda yang dikenali sesama anggota.
+                </p>
+            </div>
+
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <li class="reveal card-ink p-7 md:p-8" style="--i:0">
+                    <span class="inline-flex items-center justify-center w-12 h-12 bg-anol-red text-white"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-star"/></svg></span>
+                    <h3 class="font-display text-xl mt-6">SATU TANDA</h3>
+                    <p class="text-anol-muted mt-3 leading-relaxed">Logo kelelawar bermahkota ada di setiap item: di dada, patch lengan, saku belakang, sampai kancing celana.</p>
+                </li>
+                <li class="reveal card-ink p-7 md:p-8" style="--i:1">
+                    <span class="inline-flex items-center justify-center w-12 h-12 bg-anol-red text-white"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-blocks"/></svg></span>
+                    <h3 class="font-display text-xl mt-6">HITAM PUDAR, BORDIR ABU</h3>
+                    <p class="text-anol-muted mt-3 leading-relaxed">Semua item hitam washed dengan detail abu tonal, jadi jaket, kaos, dan celana mana pun cocok dipadukan.</p>
+                </li>
+                <li class="reveal card-ink p-7 md:p-8" style="--i:2">
+                    <span class="inline-flex items-center justify-center w-12 h-12 bg-anol-red text-white"><svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-users"/></svg></span>
+                    <h3 class="font-display text-xl mt-6">DIPAKAI BARENG</h3>
+                    <p class="text-anol-muted mt-3 leading-relaxed">Dirancang sebagai satu set. Pakai satu item untuk sehari-hari, atau lengkap satu geng waktu kumpul.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ═══ SERAGAM (latar kertas) ══════════════════════════════════════ -->
+    <section id="seragam" class="on-paper bg-anol-paper text-anol-black py-20 md:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal grid lg:grid-cols-12 gap-6 items-end mb-14 md:mb-20">
+                <div class="lg:col-span-7">
+                    <p class="kicker">5 desain · <span class="font-jp font-black tracking-normal" lang="ja">制服</span></p>
+                    <h2 class="section-title mt-5">SERAGAM GENG</h2>
+                </div>
+                <p class="lg:col-span-5 text-anol-stone text-lg leading-relaxed">Klik gambar untuk melihat papan desain lengkap: tampak depan, belakang, dan detail tiap bagian.</p>
+            </div>
+
+            <div class="space-y-20 md:space-y-28">
+
+                <!-- 01 Jaket -->
+                <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="reveal lg:col-span-7">
+                        <button type="button" class="zoom-btn card-paper is-interactive" data-zoom="images/gang-jaket.webp" data-zoom-title="01 · Jaket Gang">
+                            <img src="images/gang-jaket-800.webp" srcset="images/gang-jaket-800.webp 800w, images/gang-jaket.webp 1312w" sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                                 width="1312" height="1199" loading="lazy"
+                                 alt="Papan desain Jaket Gang: tampak depan dan belakang, detail hoodie, logo dada, patch lengan, logo punggung, manset, dan tekstur kain">
+                            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Perbesar</span>
+                        </button>
+                    </div>
+                    <div class="reveal lg:col-span-5" style="--i:1">
+                        <p class="flex items-center gap-3"><span class="chapter-no">01</span><span class="kicker">Jaket hoodie</span></p>
+                        <h3 class="font-display text-4xl md:text-5xl mt-5">JAKET GANG</h3>
+                        <p class="text-anol-stone text-lg leading-relaxed mt-5">Jaket hoodie gaya bomber dari bahan hitam washed. Depannya kalem, punggungnya bicara lewat tulisan ANOLYSTIC gothic yang besar.</p>
+                        <ul class="mt-6 space-y-3">
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Logo kelelawar di dada kiri</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Patch kelelawar &amp; saku ritsleting di lengan</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Tulisan ANOLYSTIC gothic di punggung</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Saku flap berkancing, manset &amp; bawahan rib</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 02 Kaos -->
+                <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="reveal lg:col-span-7 lg:order-2">
+                        <button type="button" class="zoom-btn card-paper is-interactive" data-zoom="images/gang-kaos.webp" data-zoom-title="02 · Kaos Gang">
+                            <img src="images/gang-kaos-800.webp" srcset="images/gang-kaos-800.webp 800w, images/gang-kaos.webp 1312w" sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                                 width="1312" height="1199" loading="lazy"
+                                 alt="Papan desain Kaos Gang: kaos oversize hitam washed tampak depan dan belakang, detail kerah, logo dada, logo punggung, lengan, dan tekstur kain">
+                            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Perbesar</span>
+                        </button>
+                    </div>
+                    <div class="reveal lg:col-span-5 lg:order-1" style="--i:1">
+                        <p class="flex items-center gap-3"><span class="chapter-no">02</span><span class="kicker">Kaos oversize</span></p>
+                        <h3 class="font-display text-4xl md:text-5xl mt-5">KAOS GANG</h3>
+                        <p class="text-anol-stone text-lg leading-relaxed mt-5">Kaos oversize hitam washed dengan bahu turun. Di depan cukup kelelawar kecil; di punggung, tulisan gothic dan salib bintang.</p>
+                        <ul class="mt-6 space-y-3">
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Label tenun kelelawar di leher</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Logo kelelawar kecil di tengah dada</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Tulisan ANOLYSTIC gothic &amp; salib bintang di punggung</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Potongan oversize, bahu turun</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 03 Kargo Gothic -->
+                <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="reveal lg:col-span-7">
+                        <button type="button" class="zoom-btn card-paper is-interactive" data-zoom="images/gang-kargo-gothic.webp" data-zoom-title="03 · Kargo Gothic">
+                            <img src="images/gang-kargo-gothic-800.webp" srcset="images/gang-kargo-gothic-800.webp 800w, images/gang-kargo-gothic.webp 1254w" sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                                 width="1254" height="1254" loading="lazy"
+                                 alt="Papan desain Kargo Gothic: celana denim hitam lebar dengan bordir duri di sisi kaki, tampak dipakai, depan, belakang, dan detail pinggang, logo, bordir, saku belakang, ujung kaki">
+                            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Perbesar</span>
+                        </button>
+                    </div>
+                    <div class="reveal lg:col-span-5" style="--i:1">
+                        <p class="flex items-center gap-3"><span class="chapter-no">03</span><span class="kicker">Celana kargo denim</span></p>
+                        <h3 class="font-display text-4xl md:text-5xl mt-5">KARGO GOTHIC</h3>
+                        <p class="text-anol-stone text-lg leading-relaxed mt-5">Denim hitam potongan lebar dengan saku kargo. Bordir duri warna tonal merambat dari pinggang sampai ujung kaki.</p>
+                        <ul class="mt-6 space-y-3">
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Bordir duri di kedua sisi kaki</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Logo kelelawar di depan, bintang empat sudut di saku belakang</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Kancing dengan logo kelelawar</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Saku kargo samping, potongan wide-leg</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 04 Kargo Tribal -->
+                <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="reveal lg:col-span-7 lg:order-2">
+                        <button type="button" class="zoom-btn card-paper is-interactive" data-zoom="images/gang-kargo-tribal.webp" data-zoom-title="04 · Kargo Tribal">
+                            <img src="images/gang-kargo-tribal-800.webp" srcset="images/gang-kargo-tribal-800.webp 800w, images/gang-kargo-tribal.webp 1213w" sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                                 width="1213" height="1297" loading="lazy"
+                                 alt="Papan desain Kargo Tribal: celana lebar hitam washed dengan bordir tribal abu di depan dan belakang, detail pinggang karet, bordir, logo saku, dan tali ujung kaki">
+                            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Perbesar</span>
+                        </button>
+                    </div>
+                    <div class="reveal lg:col-span-5 lg:order-1" style="--i:1">
+                        <p class="flex items-center gap-3"><span class="chapter-no">04</span><span class="kicker">Celana kargo</span></p>
+                        <h3 class="font-display text-4xl md:text-5xl mt-5">KARGO TRIBAL</h3>
+                        <p class="text-anol-stone text-lg leading-relaxed mt-5">Celana lebar hitam washed berpinggang karet. Bordir tribal abu yang tebal menghiasi depan dan belakang kaki.</p>
+                        <ul class="mt-6 space-y-3">
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Pinggang karet dengan tali abu</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Bordir tribal tebal di depan &amp; belakang</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Logo kelelawar di saku belakang</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Tali stopper di ujung kaki</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 05 Track Tribal -->
+                <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="reveal lg:col-span-7">
+                        <button type="button" class="zoom-btn card-paper is-interactive" data-zoom="images/gang-track-tribal.webp" data-zoom-title="05 · Track Tribal">
+                            <img src="images/gang-track-tribal-800.webp" srcset="images/gang-track-tribal-800.webp 800w, images/gang-track-tribal.webp 1214w" sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                                 width="1214" height="1296" loading="lazy"
+                                 alt="Papan desain Track Tribal: celana track hitam lebar dengan bordir tribal berujung bintang di sisi kaki, detail pinggang, bordir, logo saku, dan tali ujung kaki">
+                            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Perbesar</span>
+                        </button>
+                    </div>
+                    <div class="reveal lg:col-span-5" style="--i:1">
+                        <p class="flex items-center gap-3"><span class="chapter-no">05</span><span class="kicker">Celana track</span></p>
+                        <h3 class="font-display text-4xl md:text-5xl mt-5">TRACK TRIBAL</h3>
+                        <p class="text-anol-stone text-lg leading-relaxed mt-5">Versi santai untuk sehari-hari: celana track potongan lebar dengan bordir tribal berujung bintang di sisi kaki.</p>
+                        <ul class="mt-6 space-y-3">
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Pinggang karet, tali abu berujung logam</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Bordir tribal berujung bintang, depan &amp; belakang</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Logo kelelawar di saku belakang</li>
+                            <li class="flex gap-3"><svg class="icon text-anol-red-deep mt-0.5" aria-hidden="true"><use href="#i-check"/></svg>Tali stopper di ujung kaki</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <p class="reveal mt-20 border-2 border-anol-black bg-white p-5 flex gap-3 text-anol-stone leading-relaxed max-w-3xl">
+                <svg class="icon text-anol-black mt-0.5" aria-hidden="true"><use href="#i-info"/></svg>
+                <span>Gambar di halaman ini adalah papan desain (mockup). Bahan, ukuran, dan harga belum final, dan produk akhirnya bisa sedikit berbeda.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ═══ PENUTUP ═════════════════════════════════════════════════════ -->
+    <section class="halftone relative overflow-hidden bg-anol-red py-20 md:py-28">
+        <div class="absolute -right-8 top-1/2 -translate-y-1/2 font-jp font-black text-[14rem] md:text-[20rem] leading-none text-anol-black opacity-[0.12] select-none pointer-events-none" aria-hidden="true" lang="ja">仲間</div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="reveal max-w-3xl">
+                <p class="kicker-pill">Belum dijual</p>
+                <h2 class="section-title text-white ink-shadow mt-6">MASUK GENG LEBIH DULU.</h2>
+                <p class="text-white font-semibold text-lg md:text-xl mt-6 leading-relaxed">Koleksi Gang masih tahap desain. Harga, ukuran, dan tanggal rilis akan diumumkan pertama kali di saluran WhatsApp Anolystic.</p>
+                <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
+                    <a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="btn btn-dark">
+                        <svg class="icon" aria-hidden="true"><use href="#b-wa"/></svg>
+                        Ikuti Saluran WhatsApp
+                        <span class="sr-only">(tab baru)</span>
+                    </a>
+                    <a href="index.html#koleksi" class="link-arrow text-white self-start sm:self-auto">
+                        Lihat kaos yang sudah dijual
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Lightbox papan desain -->
+    <dialog id="zoom" class="lightbox" aria-labelledby="zoom-title">
+        <div class="lightbox-bar">
+            <p id="zoom-title" class="font-display text-base md:text-lg">Papan desain</p>
+            <div class="flex items-center gap-2">
+                <a id="zoom-open" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm text-white hidden sm:inline-flex">
+                    Ukuran penuh
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    <span class="sr-only">(tab baru)</span>
+                </a>
+                <form method="dialog">
+                    <button type="submit" class="menu-btn" aria-label="Tutup">
+                        <svg class="icon w-6 h-6" aria-hidden="true"><use href="#i-x"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <img id="zoom-img" src="data:," alt="">
+    </dialog>
+
+    <!-- PARTIAL:footer | jangan edit di sini: edit setup/partials/footer.html lalu jalankan node setup/sync-partials.js -->
+    <footer class="site-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+            <div class="grid gap-12 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <a href="index.html" class="inline-block" aria-label="Anolystic, ke beranda">
+                        <img src="images/logo-full.webp" alt="" width="1200" height="433" class="h-12 w-auto" loading="lazy">
+                    </a>
+                    <p class="mt-5 text-anol-muted max-w-xs leading-relaxed">Gaya gak banyak bicara. Streetwear Indonesia: digambar tangan, edisi terbatas, keaslian bisa dibuktikan.</p>
+                    <p class="font-jp font-black text-anol-muted mt-2" lang="ja">異常と神秘</p>
+                    <ul class="flex gap-3 mt-6" aria-label="Media sosial">
+                        <li><a href="https://instagram.com/Anolystic" target="_blank" rel="noopener" class="social-link" aria-label="Instagram @anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-ig"/></svg></a></li>
+                        <li><a href="https://x.com/anolystic" target="_blank" rel="noopener" class="social-link" aria-label="X @anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-x"/></svg></a></li>
+                        <li><a href="https://t.me/+GgbXJt5Vchs3NWFI" target="_blank" rel="noopener" class="social-link" aria-label="Grup Telegram Anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-tg"/></svg></a></li>
+                        <li><a href="https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u" target="_blank" rel="noopener" class="social-link" aria-label="Saluran WhatsApp Anolystic"><svg class="icon w-5 h-5" aria-hidden="true"><use href="#b-wa"/></svg></a></li>
+                    </ul>
+                </div>
+
+                <nav class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10" aria-label="Tautan footer">
+                    <div>
+                        <p class="footer-heading">Belanja</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="index.html#drop" class="footer-link">Drop Devotion</a></li>
+                            <li><a href="index.html#koleksi" class="footer-link">Koleksi Genesis</a></li>
+                            <li><a href="gang.html" class="footer-link">Anolystic Gang</a></li>
+                            <li><a href="https://tk.tokopedia.com/ZSmwErNLP/" target="_blank" rel="noopener" class="footer-link">Tokopedia</a></li>
+                            <li><a href="index.html#faq" class="footer-link">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="footer-heading">Ekosistem</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="verifikasi.html" class="footer-link">Cek Keaslian</a></li>
+                            <li><a href="koleksi-nft.html" class="footer-link">Galeri NFT &amp; Lore</a></li>
+                            <li><a href="index.html#token" class="footer-link">Token ALT</a></li>
+                            <li><a href="voting.html" class="footer-link">Voting Komunitas</a></li>
+                            <li><a href="mystic-streets.html" class="footer-link">Game Roblox</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="footer-heading">Anolystic</p>
+                        <ul class="mt-4 space-y-1">
+                            <li><a href="index.html#visi-misi" class="footer-link">Visi &amp; Misi</a></li>
+                            <li><a href="index.html#gabung" class="footer-link">Gabung Tim &amp; Kemitraan</a></li>
+                            <li><a href="index.html#kontak" class="footer-link">Kontak</a></li>
+                            <li><a href="mailto:anolystic@gmail.com" class="footer-link break-all">anolystic@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="mt-14 pt-6 border-t border-anol-line flex flex-col sm:flex-row sm:justify-between gap-2 text-sm text-anol-muted">
+                <p>&copy; 2026 Anolystic. Semua hak dilindungi.</p>
+                <p>ALT adalah token komunitas, bukan produk investasi.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- /PARTIAL:footer -->
+
+    <script>
+        // Lightbox: klik papan desain → tampil ukuran penuh. Esc / tombol X / klik di luar gambar menutup.
+        (function () {
+            var dlg = document.getElementById('zoom');
+            if (!dlg || typeof dlg.showModal !== 'function') return; // browser lama: gambar tetap tampil di halaman
+            var img = document.getElementById('zoom-img');
+            var title = document.getElementById('zoom-title');
+            var open = document.getElementById('zoom-open');
+            document.querySelectorAll('[data-zoom]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var thumb = btn.querySelector('img');
+                    img.src = btn.getAttribute('data-zoom');
+                    img.alt = thumb ? thumb.alt : '';
+                    if (thumb) { img.setAttribute('width', thumb.getAttribute('width')); img.setAttribute('height', thumb.getAttribute('height')); }
+                    title.textContent = btn.getAttribute('data-zoom-title') || 'Papan desain';
+                    open.href = btn.getAttribute('data-zoom');
+                    dlg.showModal();
+                });
+            });
+            dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        })();
+    </script>
+    <script src="js/site.js?v=f450d6a8" defer></script>
+</body>
+</html>

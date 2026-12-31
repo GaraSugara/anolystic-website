@@ -119,6 +119,36 @@
         }
     });
 
+    /* ── PO Limited ──
+       Alamat database PO. Kunci ini kunci "anon/publishable" yang memang dibuat untuk browser:
+       data pembeli dijaga Row Level Security di database, bukan oleh kerahasiaan kunci ini.
+       Dipakai juga oleh js/po.js. Menu "PO" ([data-po-link]) hanya muncul saat ada drop yang
+       tampil publik (Segera hadir s/d Pengiriman), atau saat sedang membuka halaman PO. */
+    var PO = window.ANOLYSTIC_PO = {
+        url: 'https://zkgjpenyhpcbfsaiglkl.supabase.co',
+        key: 'BELUM_DIISI'
+    };
+    var poLinks = document.querySelectorAll('[data-po-link]');
+    var showPo = function () { for (var i = 0; i < poLinks.length; i++) poLinks[i].hidden = false; };
+    if (poLinks.length) {
+        var cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem('anol-po-live') || 'null'); } catch (err) { cached = null; }
+        if (document.body.hasAttribute('data-po')) {
+            showPo();
+        } else if (cached && Date.now() - cached.t < 5 * 60 * 1000) {
+            if (cached.live) showPo();
+        } else if (PO.key !== 'BELUM_DIISI' && window.fetch) {
+            fetch(PO.url + '/rest/v1/po_drops?select=id&phase=in.(announce,open,production,settlement,shipping)&limit=1', { headers: { apikey: PO.key } })
+                .then(function (r) { return r.ok ? r.json() : []; })
+                .then(function (rows) {
+                    var live = Array.isArray(rows) && rows.length > 0;
+                    try { sessionStorage.setItem('anol-po-live', JSON.stringify({ t: Date.now(), live: live })); } catch (err) { /* mode privat */ }
+                    if (live) showPo();
+                })
+                .catch(function () { /* database tidak bisa dihubungi: menu PO tetap tersembunyi */ });
+        }
+    }
+
     /* ── Tombol WhatsApp melayang ── */
     var fab = document.querySelector('.fab-wa');
     var hero = document.querySelector('[data-hero]');

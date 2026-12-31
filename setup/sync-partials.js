@@ -24,12 +24,24 @@ const PAGES = [
     { file: 'voting.html', page: 'voting' },
     { file: 'mystic-streets.html', page: 'mystic-streets' },
     { file: 'gang.html', page: 'gang' },
+    // Halaman PO Limited (semua menandai menu "PO" sebagai aktif)
+    { file: 'po.html', page: 'po' },
+    { file: 'po-drop.html', page: 'po' },
+    { file: 'po-akun.html', page: 'po' },
+    { file: 'po-pesanan.html', page: 'po' },
+    { file: 'po-bayar.html', page: 'po' },
+    { file: 'po-admin.html', page: 'po' },
+    { file: 'po-syarat.html', page: 'po' },
 ];
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const version = (p) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, p))).digest('hex').slice(0, 8);
 const CSS_V = version('css/style.css');
 const JS_V = version('js/site.js');
+// Skrip lain yang juga diberi nomor versi bila dipakai sebuah halaman (halaman PO)
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+const OTHER_JS = ['js/po.js', 'js/po-admin.js', 'js/vendor/supabase.js']
+    .map((f) => ({ f, v: version(f), re: new RegExp(`src="${escapeRe(f)}(?:\\?v=[0-9a-f]+)?"`, 'g') }));
 const partials = { header: read('setup/partials/header.html'), footer: read('setup/partials/footer.html') };
 const legacy = {
     header: /[ \t]*(?:<!-- Navigation -->\s*)?<nav\b[\s\S]*?<\/nav>/,
@@ -73,6 +85,7 @@ for (const { file, page } of PAGES) {
     html = html
         .replace(/href="css\/style\.css(?:\?v=[0-9a-f]+)?"/g, `href="css/style.css?v=${CSS_V}"`)
         .replace(/src="js\/site\.js(?:\?v=[0-9a-f]+)?"/g, `src="js/site.js?v=${JS_V}"`);
+    for (const js of OTHER_JS) html = html.replace(js.re, `src="${js.f}?v=${js.v}"`);
 
     if (html !== before) {
         fs.writeFileSync(path.join(ROOT, file), html);

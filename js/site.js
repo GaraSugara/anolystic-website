@@ -126,7 +126,7 @@
        tampil publik (Segera hadir s/d Pengiriman), atau saat sedang membuka halaman PO. */
     var PO = window.ANOLYSTIC_PO = {
         url: 'https://zkgjpenyhpcbfsaiglkl.supabase.co',
-        key: 'BELUM_DIISI'
+        key: 'sb_publishable_MDliVbKMXgsuwwTjd1b3gA_67U9_SNt'
     };
     var poLinks = document.querySelectorAll('[data-po-link]');
     var showPo = function () { for (var i = 0; i < poLinks.length; i++) poLinks[i].hidden = false; };

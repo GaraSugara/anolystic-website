@@ -22,7 +22,7 @@
     /* ── Data tetap ─────────────────────────────────────────── */
     // Rekening khusus PO (Kantong Bank Jago), terpisah dari dana operasional. Isi `holder` persis seperti
     // nama penerima yang muncul saat transfer ke kantong ini; kosong = tidak ditampilkan.
-    var BANK = { name: 'Bank Jago', code: '542', number: '108345373193', holder: '' };
+    var BANK = { name: 'Bank Jago', code: '542', number: '108345373193', holder: 'Sugara' };
     var TERMS = 'PO-2026-12';
     var WA_CHANNEL = 'https://whatsapp.com/channel/0029VbBKjevAYlUJnYUWL13u';
     var CS_WA = '6285352990189';
